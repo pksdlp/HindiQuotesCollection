@@ -23,6 +23,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #stage{flex:1;min-height:0;background:var(--stage);overflow:auto;display:flex}
 #cw{position:relative;margin:auto;line-height:0;flex:none}
 #cv{display:block;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+#pm{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;font-weight:700;line-height:1;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
 #grid{position:absolute;inset:0;pointer-events:none;display:none;background:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px) 0 0/100% 12.5%,linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px) 0 0/12.5% 100%}
 #pnl{flex:none;height:200px;border-top:1px solid var(--line);overflow-y:auto;padding:6px 12px 10px}
 .pn{display:none}.pn.on{display:block}
@@ -56,10 +57,10 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-<div class="tr"><button class="ib" id="tnew" title="नया">➕</button><button class="ib" id="bd" title="फ़ोटो सेव" disabled>💾</button><button class="ib" id="bw" title="WhatsApp पर भेजें" disabled>💬</button><button class="ib" id="bs" title="शेयर / सेव" disabled>🔗</button><button class="ib" id="tq" title="सुविचार चुनें">❝</button><button class="ib" id="tmore" title="और">⋮</button></div>
+<div class="tr"><button class="ib" id="tnew" title="नया">➕</button><button class="ib" id="tq" title="सुविचार चुनें">❝</button><button class="ib" id="tmore" title="और">⋮</button></div>
 <div class="tr"><span class="pill">🪔 सुविचार लैब</span><button class="ib" id="tu" title="पीछे">↶</button><button class="ib" id="tr" title="आगे">↷</button><button class="ib" id="tz" title="ज़ूम">🔍</button><button class="ib" id="tgrid" title="ग्रिड">▦</button></div>
 </div>
-<div id="stage"><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas><div id="grid"></div></div></div>
+<div id="stage"><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas><button id="pm" title="शेयर / सेव">⋮</button><div id="grid"></div></div></div>
 <div id="toast"></div>
 <div id="pnl">
 <div class="pn" id="p0">
@@ -87,7 +88,7 @@ input[type=range]{width:100%}
 <div class="pn" id="p4">
 <div class="row"><label class="chip" for="vf">🎤 आवाज़ (AI ऑडियो)</label><input type="file" id="vf" accept="audio/*" hidden><label class="chip"><input type="checkbox" id="mu" checked> म्यूज़िक</label></div>
 <div id="vn" style="font-size:13px"></div>
-<div class="row"><button class="go" id="bv">🎬 वीडियो बनाओ</button><button class="go" id="bvw" disabled>💬 WhatsApp</button><button class="go" id="bvs" disabled>शेयर</button><button class="go" id="bvd" disabled>डाउनलोड</button></div>
+<div class="row"><button class="go" id="bv">🎬 वीडियो बनाओ</button></div>
 <div id="st" style="font-weight:600"></div>
 <video id="vid" controls playsinline hidden style="width:100%;max-height:170px"></video>
 <button id="bp" hidden></button>
@@ -198,7 +199,7 @@ document.querySelectorAll('[data-y]').forEach(b=>b.addEventListener('click',tg))
 document.querySelectorAll('[data-s],[data-y],.sw').forEach(b=>b.addEventListener('click',dm));
 tg();
 async function makePhoto(){await fonts();await loadF();const c=$('cv');[c.width,c.height]=dims(1080);draw(c.getContext('2d'),c.width,c.height,1);
-photo=await new Promise(r=>c.toBlob(r,'image/png'));$('bw').disabled=$('bs').disabled=$('bd').disabled=false;persist()}
+photo=await new Promise(r=>c.toBlob(r,'image/png'));persist()}
 async function save(b,n){const d=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);
 if(!d){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('फ़ाइल डाउनलोड हो रही है।');return}
 try{await d.save({filename:n,data:b})}catch(e){if(!e||e.code!=='declined')msg('सेव नहीं हो सका, फिर कोशिश करें।')}}
@@ -206,16 +207,10 @@ async function share(b,n,type){const f=new File([b],n,{type});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
 msg('सीधा शेयर इस फ़ोन पर नहीं खुला, इसलिए फ़ाइल सेव हो रही है।');await save(b,n)}
 $('bp').onclick=makePhoto;
-$('bd').onclick=()=>save(photo,'suvichar.png');
 function waText(){const q=$('q').value.trim(),nm=$('au').value.trim();return q+(nm?'\n\n— '+nm:'')}
 async function waShare(b,n,type){const f=new File([b],n,{type:type.split(';')[0]});
 try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:waText()});return}}catch(e){if(e&&e.name==='AbortError')return}
 await save(b,n);toast('फ़ाइल सेव हो गई। WhatsApp खुल रहा है, 📎 से यह फ़ाइल चुनें।');setTimeout(()=>{location.href='https://wa.me/?text='+encodeURIComponent(waText())},1500)}
-$('bw').onclick=()=>waShare(photo,'suvichar.png','image/png');
-$('bs').onclick=()=>menu('फ़ोटो शेयर / सेव',[['💬 WhatsApp पर भेजें',()=>waShare(photo,'suvichar.png','image/png')],['📤 दूसरे ऐप में शेयर',()=>share(photo,'suvichar.png','image/png')],['💾 फ़ोन में सेव करें',()=>save(photo,'suvichar.png')]]);
-$('bvw').onclick=()=>waShare(video,'suvichar.'+vext,video.type);
-$('bvd').onclick=()=>save(video,'suvichar.'+vext);
-$('bvs').onclick=()=>share(video,'suvichar.'+vext,video.type);
 $('vf').onchange=async e=>{const f=e.target.files[0];voice=null;$('vn').textContent='';if(!f)return;
 try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();voice=await AC.decodeAudioData(await f.arrayBuffer());$('vn').textContent='आवाज़ जुड़ गई: '+f.name+' ('+Math.round(voice.duration)+' सेकंड)'}catch(_){$('vn').textContent='यह ऑडियो फ़ाइल नहीं खुल सकी।'}};
 function music(ac,dest,dur,vol){const m=ac.createGain(),t0=ac.currentTime;m.gain.setValueAtTime(0,t0);m.gain.linearRampToValueAtTime(vol,t0+1.5);m.gain.setValueAtTime(vol,t0+Math.max(1.5,dur-2));m.gain.linearRampToValueAtTime(0,t0+dur);
@@ -224,7 +219,7 @@ const ch=[[220,261.6,329.6],[174.6,220,261.6],[130.8,164.8,196],[196,246.9,293.7
 for(let t=0,k=0;t<dur;t+=3.5,k++)ch[k%4].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(0.3,t0+t+0.8);g.gain.linearRampToValueAtTime(0,t0+t+3.8);o.connect(g);g.connect(m);o.start(t0+t);o.stop(t0+t+4)})}
 $('bv').onclick=async()=>{
 if(!window.MediaRecorder){msg('इस ब्राउज़र में वीडियो बनाना उपलब्ध नहीं है।');return}
-$('bv').disabled=true;$('bvw').disabled=$('bvs').disabled=$('bvd').disabled=true;msg('वीडियो बन रहा है, कृपया रुकें...');
+$('bv').disabled=true;msg('वीडियो बन रहा है, कृपया रुकें...');
 try{await fonts();await loadF();
 const c=document.createElement('canvas');[c.width,c.height]=dims(720);const x=c.getContext('2d');
 AC=AC||new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
@@ -241,7 +236,7 @@ await new Promise(res=>{(function f(){const t=(performance.now()-t0)/1000-0.5;dr
 rec.stop();await done;
 const type=rec.mimeType||'video/webm';video=new Blob(ch,{type});vext=type.includes('mp4')?'mp4':'webm';
 const v=$('vid');v.hidden=false;v.src=URL.createObjectURL(video);v.onerror=()=>msg('प्रीव्यू नहीं दिख रहा, पर डाउनलोड कर सकते हैं।');
-$('bvw').disabled=$('bvs').disabled=$('bvd').disabled=false;msg('वीडियो तैयार है!');
+msg('वीडियो तैयार है! फ़ोटो के कोने के ⋮ से शेयर या सेव करें।');
 }catch(e){msg('वीडियो नहीं बन सका: '+(e&&e.message||'अज्ञात समस्या'))}
 $('bv').disabled=false};
 fonts().then(makePhoto);
@@ -325,6 +320,11 @@ tg();
 if(d.bg)await setBg(d.bg);
 if(d.logo)await new Promise(r=>{const im=new Image();im.onload=()=>{logo=im;logoSrc=d.logo;r()};im.onerror=r;im.src=d.logo});
 ready=true;await makePhoto();commit()})();
+$('pm').onclick=()=>{const it=[];
+if(photo){it.push(['💬 फ़ोटो WhatsApp पर भेजें',()=>waShare(photo,'suvichar.png','image/png')],['📤 फ़ोटो दूसरे ऐप में शेयर करें',()=>share(photo,'suvichar.png','image/png')],['💾 फ़ोटो सेव करें',()=>save(photo,'suvichar.png')])}
+if(video){it.push(['🎬 वीडियो WhatsApp पर भेजें',()=>waShare(video,'suvichar.'+vext,video.type)],['📤 वीडियो दूसरे ऐप में शेयर करें',()=>share(video,'suvichar.'+vext,video.type)],['💾 वीडियो सेव करें',()=>save(video,'suvichar.'+vext)])}
+it.push(['📝 कैप्शन + हैशटैग कॉपी करें',copyCap]);
+menu('शेयर और सेव',it)};
 commit();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
