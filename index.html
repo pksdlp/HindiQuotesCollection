@@ -17,7 +17,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #top{background:var(--top);color:#ffe9b8;flex:none;display:flex;border-bottom:3px solid #e0a82e}
 .tr:first-child{flex:5}.tr:last-child{flex:4}
 .tr{display:flex;align-items:center;justify-content:space-around;height:44px;padding:0 2px}
-.ib{background:none;border:0;color:#ffe9b8;font-size:20px;width:36px;height:40px;border-radius:10px;cursor:pointer;line-height:1}
+.ib{background:none;border:0;color:#ffe9b8;font-size:20px;width:32px;height:40px;border-radius:10px;cursor:pointer;line-height:1}
 .ib:disabled{opacity:.4}
 .pill{display:none;background:rgba(0,0,0,.22);border-radius:26px;padding:8px 14px;font-weight:700;font-size:17px;white-space:nowrap}
 #stage{flex:1;min-height:0;background:var(--stage);overflow:auto;display:flex}
@@ -56,7 +56,7 @@ input[type=range]{width:100%}
 </head>
 <body>
 <div id="top">
-<div class="tr"><button class="ib" id="tnew" title="नया">➕</button><button class="ib" id="bd" title="फ़ोटो सेव" disabled>💾</button><button class="ib" id="bs" title="शेयर" disabled>🔗</button><button class="ib" id="tq" title="सुविचार चुनें">❝</button><button class="ib" id="tmore" title="और">⋮</button></div>
+<div class="tr"><button class="ib" id="tnew" title="नया">➕</button><button class="ib" id="bd" title="फ़ोटो सेव" disabled>💾</button><button class="ib" id="bw" title="WhatsApp पर भेजें" disabled>💬</button><button class="ib" id="bs" title="शेयर / सेव" disabled>🔗</button><button class="ib" id="tq" title="सुविचार चुनें">❝</button><button class="ib" id="tmore" title="और">⋮</button></div>
 <div class="tr"><span class="pill">🪔 सुविचार लैब</span><button class="ib" id="tu" title="पीछे">↶</button><button class="ib" id="tr" title="आगे">↷</button><button class="ib" id="tz" title="ज़ूम">🔍</button><button class="ib" id="tgrid" title="ग्रिड">▦</button></div>
 </div>
 <div id="stage"><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas><div id="grid"></div></div></div>
@@ -87,7 +87,7 @@ input[type=range]{width:100%}
 <div class="pn" id="p4">
 <div class="row"><label class="chip" for="vf">🎤 आवाज़ (AI ऑडियो)</label><input type="file" id="vf" accept="audio/*" hidden><label class="chip"><input type="checkbox" id="mu" checked> म्यूज़िक</label></div>
 <div id="vn" style="font-size:13px"></div>
-<div class="row"><button class="go" id="bv">🎬 वीडियो बनाओ</button><button class="go" id="bvs" disabled>शेयर</button><button class="go" id="bvd" disabled>डाउनलोड</button></div>
+<div class="row"><button class="go" id="bv">🎬 वीडियो बनाओ</button><button class="go" id="bvw" disabled>💬 WhatsApp</button><button class="go" id="bvs" disabled>शेयर</button><button class="go" id="bvd" disabled>डाउनलोड</button></div>
 <div id="st" style="font-weight:600"></div>
 <video id="vid" controls playsinline hidden style="width:100%;max-height:170px"></video>
 <button id="bp" hidden></button>
@@ -108,7 +108,7 @@ const T=[
 {n:'केसरिया',bg:['#ffd89b','#f6a04d'],tx:'#4a1000',ac:'#8a0f0f',band:'#a33a00',bt:'#fff0cf',au:'#6b0a0a'},
 {n:'रात्रि',bg:['#2a0a0a','#5b0f0f'],tx:'#fff1cf',ac:'#f0c050',band:'#1a0505',bt:'#f0c050',au:'#f0c050'},
 {n:'हरा',bg:['#f1f8e6','#cfe8b0'],tx:'#1c4a12',ac:'#c99a2e',band:'#1f5a14',bt:'#fff3c8',au:'#1c4a12'}];
-let theme=0,size='sq',photo=null,video=null,vext='webm',voice=null,AC=null;
+let theme=0,size='sq',photo=null,bgSrc='',logoSrc='',ready=false,video=null,vext='webm',voice=null,AC=null;
 T.forEach((t,i)=>{const b=document.createElement('button');b.className='chip sw'+(i?'':' on');b.title=t.n;b.style.background=t.bg[1];b.onclick=()=>{theme=i;[...$('th').children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};$('th').appendChild(b)});
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{size=b.dataset.s;document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c===b))});
 const msg=t=>$('st').textContent=t;
@@ -153,8 +153,8 @@ for(const l of L){const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=
 l.forEach((t,k)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a;x.fillStyle=(i>=a0&&i<a1)?(th.hl||th.ac):'#fff';x.fillText(t,px,y+(1-a)*16*u);px+=ws[k]+sp;i++});y+=lh}
 x.globalAlpha=cl((p-.82)/.1);footer(x,w,h,u,nm);x.globalAlpha=1}
 const bm=t=>$('bst').textContent=t;
-function setBg(src){return new Promise(res=>{const im=new Image();im.onload=()=>{bg=im;res(true)};im.onerror=()=>res(false);im.src=src})}
-$('bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{if(await setBg(r.result)){sty='cine';document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y==='cine'));bm('फ़ोटो जुड़ गई।');makePhoto()}else bm('यह फ़ोटो नहीं खुल सकी।')};r.readAsDataURL(f)};
+function setBg(src){return new Promise(res=>{const im=new Image();im.onload=()=>{bg=im;bgSrc=src;res(true)};im.onerror=()=>res(false);im.src=src})}
+$('bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{if(await setBg(await shrink(r.result,1080,'image/jpeg',.85))){sty='cine';document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y==='cine'));bm('फ़ोटो जुड़ गई।');makePhoto()}else bm('यह फ़ोटो नहीं खुल सकी।')};r.readAsDataURL(f)};
 $('bai').onclick=async()=>{const q=$('q').value.trim();if(!q)return;$('bai').disabled=true;bm('AI सुविचार के हिसाब से बैकग्राउंड बना रहा है...');
 try{const s=await (window.claude&&window.claude.use?window.claude.use('sample'):null);if(!s){bm('AI यहाँ उपलब्ध नहीं है। अपनी फ़ोटो अपलोड करें।');$('bai').disabled=false;return}
 const r=await s.json('नीचे दिए हिंदी सुविचार के भाव के अनुसार सिनेमैटिक बैकग्राउंड बनाओ। सिर्फ़ JSON लौटाओ: {"prompt":"...","svg":"..."}. prompt: अंग्रेज़ी में 60 से 90 शब्दों का फ़ोटोरियल AI इमेज प्रॉम्प्ट (portrait 4:5, dramatic cinematic lighting, no text). svg: एक पूरा <svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg"> जिसमें सुविचार के भाव का प्रतीकात्मक दृश्य हो (gradients, glow, सिल्हूट, पहाड़, सूरज, पथ, पेड़, तारे आदि), बिना किसी टेक्स्ट के, नीचे का 40 प्रतिशत हिस्सा गहरा रहे, 2500 अक्षरों के अंदर। सुविचार: '+q);
@@ -191,14 +191,14 @@ function footer(x,w,h,u,nm){const ts=44*u,lg=logo;if(!nm&&!lg)return;x.font='700
 if(lg){x.save();x.beginPath();if(lshape==='round')x.arc(px+lw/2,cy,lh/2,0,7);else if(lshape==='square')x.rect(px,cy-lh/2,lw,lh);else x.rect(px,cy-lh/2,lw,lh);x.clip();const s=lshape==='png'?lh/lg.height:Math.max(lw/lg.width,lh/lg.height),dw=lg.width*s,dh=lg.height*s;x.drawImage(lg,px+(lw-dw)/2,cy-dh/2,dw,dh);x.restore();px+=lw+gap}
 if(nm){x.textAlign='left';x.fillStyle='#ffe9b8';x.fillText(nm,px,cy)}}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lshape=b.dataset.l;document.querySelectorAll('[data-l]').forEach(c=>c.classList.toggle('on',c===b));dm()});
-$('lgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{logo=im;makePhoto()};im.src=r.result};r.readAsDataURL(f)};
+$('lgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{const sr=await shrink(r.result,400,'image/png');const im=new Image();im.onload=()=>{logo=im;logoSrc=sr;makePhoto()};im.src=sr};r.readAsDataURL(f)};
 [['सुनहरा','#fff8e1','#ffe082','#5d3a00','#c8921a','#7a4a00','#fff3c4','#ffc928'],['नीला','#e3f2fd','#90caf9','#0d2f5e','#1e88e5','#0d47a1','#e3f2fd','#7fd3ff'],['बैंगनी','#f3e5f5','#ce93d8','#3b0a52','#8e24aa','#4a148c','#f3e5f5','#e8a6ff'],['गुलाबी','#fde4ec','#f8a4c0','#650a2a','#d81b60','#880e4f','#ffe4ee','#ff8fb8'],['लाल','#ffe3e0','#ff8a80','#6a0000','#d50000','#b71c1c','#ffe6e0','#ff6b5b'],['सफ़ेद','#ffffff','#e8e8e8','#222222','#9e9e9e','#212121','#ffffff','#ffffff'],['काला-सोना','#111111','#2b2b2b','#f5e6b8','#d4af37','#000000','#d4af37','#f5c542'],['आसमानी','#e0f7fa','#80deea','#00363d','#00acc1','#006064','#e0f7fa','#4ff0ff'],['नारंगी','#fff3e0','#ffb74d','#4e2000','#ef6c00','#e65100','#fff3e0','#ff9f2e'],['चंदन','#f6ead8','#d9b98a','#4a2c12','#a1744a','#5d4037','#f6ead8','#ffcf8a'],['पन्ना हरा','#e0f2f1','#4db6ac','#00302c','#00897b','#004d40','#e0f2f1','#5ff5c8'],['गहरा नीला','#0d1b3a','#1b3a7a','#e8f0ff','#6ea8ff','#08122b','#e8f0ff','#6fb7ff']].forEach(a=>T.push({n:a[0],bg:[a[1],a[2]],tx:a[3],ac:a[4],band:a[5],bt:a[6],au:a[3],hl:a[7]}));
 T.forEach((t,i)=>{if(i<4)return;const b=document.createElement('button');b.className='chip sw';b.title=t.n;b.style.background='linear-gradient(135deg,'+t.bg[0]+','+t.hl+')';b.onclick=()=>{theme=i;[...$('th').children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};$('th').appendChild(b)});
 document.querySelectorAll('[data-y]').forEach(b=>b.addEventListener('click',tg));
 document.querySelectorAll('[data-s],[data-y],.sw').forEach(b=>b.addEventListener('click',dm));
 tg();
 async function makePhoto(){await fonts();await loadF();const c=$('cv');[c.width,c.height]=dims(1080);draw(c.getContext('2d'),c.width,c.height,1);
-photo=await new Promise(r=>c.toBlob(r,'image/png'));$('bs').disabled=$('bd').disabled=false}
+photo=await new Promise(r=>c.toBlob(r,'image/png'));$('bw').disabled=$('bs').disabled=$('bd').disabled=false;persist()}
 async function save(b,n){const d=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);
 if(!d){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('फ़ाइल डाउनलोड हो रही है।');return}
 try{await d.save({filename:n,data:b})}catch(e){if(!e||e.code!=='declined')msg('सेव नहीं हो सका, फिर कोशिश करें।')}}
@@ -207,7 +207,13 @@ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.shar
 msg('सीधा शेयर इस फ़ोन पर नहीं खुला, इसलिए फ़ाइल सेव हो रही है।');await save(b,n)}
 $('bp').onclick=makePhoto;
 $('bd').onclick=()=>save(photo,'suvichar.png');
-$('bs').onclick=()=>share(photo,'suvichar.png','image/png');
+function waText(){const q=$('q').value.trim(),nm=$('au').value.trim();return q+(nm?'\n\n— '+nm:'')}
+async function waShare(b,n,type){const f=new File([b],n,{type:type.split(';')[0]});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:waText()});return}}catch(e){if(e&&e.name==='AbortError')return}
+await save(b,n);toast('फ़ाइल सेव हो गई। WhatsApp खुल रहा है, 📎 से यह फ़ाइल चुनें।');setTimeout(()=>{location.href='https://wa.me/?text='+encodeURIComponent(waText())},1500)}
+$('bw').onclick=()=>waShare(photo,'suvichar.png','image/png');
+$('bs').onclick=()=>menu('फ़ोटो शेयर / सेव',[['💬 WhatsApp पर भेजें',()=>waShare(photo,'suvichar.png','image/png')],['📤 दूसरे ऐप में शेयर',()=>share(photo,'suvichar.png','image/png')],['💾 फ़ोन में सेव करें',()=>save(photo,'suvichar.png')]]);
+$('bvw').onclick=()=>waShare(video,'suvichar.'+vext,video.type);
 $('bvd').onclick=()=>save(video,'suvichar.'+vext);
 $('bvs').onclick=()=>share(video,'suvichar.'+vext,video.type);
 $('vf').onchange=async e=>{const f=e.target.files[0];voice=null;$('vn').textContent='';if(!f)return;
@@ -218,7 +224,7 @@ const ch=[[220,261.6,329.6],[174.6,220,261.6],[130.8,164.8,196],[196,246.9,293.7
 for(let t=0,k=0;t<dur;t+=3.5,k++)ch[k%4].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(0.3,t0+t+0.8);g.gain.linearRampToValueAtTime(0,t0+t+3.8);o.connect(g);g.connect(m);o.start(t0+t);o.stop(t0+t+4)})}
 $('bv').onclick=async()=>{
 if(!window.MediaRecorder){msg('इस ब्राउज़र में वीडियो बनाना उपलब्ध नहीं है।');return}
-$('bv').disabled=true;$('bvs').disabled=$('bvd').disabled=true;msg('वीडियो बन रहा है, कृपया रुकें...');
+$('bv').disabled=true;$('bvw').disabled=$('bvs').disabled=$('bvd').disabled=true;msg('वीडियो बन रहा है, कृपया रुकें...');
 try{await fonts();await loadF();
 const c=document.createElement('canvas');[c.width,c.height]=dims(720);const x=c.getContext('2d');
 AC=AC||new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
@@ -235,7 +241,7 @@ await new Promise(res=>{(function f(){const t=(performance.now()-t0)/1000-0.5;dr
 rec.stop();await done;
 const type=rec.mimeType||'video/webm';video=new Blob(ch,{type});vext=type.includes('mp4')?'mp4':'webm';
 const v=$('vid');v.hidden=false;v.src=URL.createObjectURL(video);v.onerror=()=>msg('प्रीव्यू नहीं दिख रहा, पर डाउनलोड कर सकते हैं।');
-$('bvs').disabled=$('bvd').disabled=false;msg('वीडियो तैयार है!');
+$('bvw').disabled=$('bvs').disabled=$('bvd').disabled=false;msg('वीडियो तैयार है!');
 }catch(e){msg('वीडियो नहीं बन सका: '+(e&&e.message||'अज्ञात समस्या'))}
 $('bv').disabled=false};
 fonts().then(makePhoto);
@@ -285,7 +291,7 @@ toast('फ़ोटो एक-एक करके सेव हो रही ह
 for(const f of files){await save(f,f.name);await new Promise(r=>setTimeout(r,700))}}
 $('bcap').onclick=copyCap;$('bwk').onclick=weekly;
 
-$('tmore').onclick=()=>menu('',[['🌓 डार्क / लाइट बदलें',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'}],['📝 कैप्शन + हैशटैग कॉपी करें',copyCap],['📅 हफ़्ते की 7 फ़ोटो एक साथ',weekly],['🔄 सब कुछ रीसेट करें',()=>location.reload()]]);
+$('tmore').onclick=()=>menu('',[['🌓 डार्क / लाइट बदलें',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';persist()}],['📝 कैप्शन + हैशटैग कॉपी करें',copyCap],['📅 हफ़्ते की 7 फ़ोटो एक साथ',weekly],['🔄 सब कुछ रीसेट करें',()=>{ready=false;try{localStorage.removeItem(SK)}catch(e){}location.reload()}]]);
 $('tnew').onclick=()=>{$('q').value='';bg=null;logo=null;setTab(1);dm();$('q').focus()};
 /* पीछे / आगे */
 const hist=[];let hi=-1,busy=false;
@@ -300,6 +306,25 @@ tg();makePhoto();busy=false}
 $('tu').onclick=()=>{if(hi>0)restore(hist[--hi])};
 $('tr').onclick=()=>{if(hi<hist.length-1)restore(hist[++hi])};
 ['click','input','change'].forEach(ev=>$('pnl').addEventListener(ev,()=>setTimeout(commit,500)));
+function shrink(src,max,type,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL(type,q))}catch(_){res(src)}};im.onerror=()=>res(src);im.src=src})}
+/* ---- पिछली सेटिंग याद रखना ---- */
+const SK='suvichar_state_v1';
+function persist(){if(!ready)return;const d={q:$('q').value,au:$('au').value,hd:$('hd').value,theme,size,sty,bgi,fs:$('fs').value,fi,lshape,mu:$('mu').checked,mode:document.documentElement.dataset.theme||'',bg:bg?bgSrc:'',logo:logo?logoSrc:''};
+try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){try{d.bg='';d.logo='';localStorage.setItem(SK,JSON.stringify(d))}catch(_){}}}
+$('mu').addEventListener('change',persist);
+(async function loadState(){let d=null;try{d=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+if(!d){ready=true;return}
+const S=(id,v)=>{if(v!=null)$(id).value=v};S('q',d.q);S('au',d.au);S('hd',d.hd);S('fs',d.fs);
+if(T[d.theme])theme=d.theme;if(d.size)size=d.size;if(d.sty)sty=d.sty;bgi=BG[d.bgi]?d.bgi:0;fi=FO[d.fi]?d.fi:0;$('ff').value=fi;if(d.lshape)lshape=d.lshape;$('mu').checked=d.mu!==false;
+if(d.mode)document.documentElement.dataset.theme=d.mode;
+[...$('th').children].forEach((c,i)=>c.classList.toggle('on',i===theme));
+document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c.dataset.s===size));
+document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y===sty));
+document.querySelectorAll('[data-l]').forEach(c=>c.classList.toggle('on',c.dataset.l===lshape));
+tg();
+if(d.bg)await setBg(d.bg);
+if(d.logo)await new Promise(r=>{const im=new Image();im.onload=()=>{logo=im;logoSrc=d.logo;r()};im.onerror=r;im.src=d.logo});
+ready=true;await makePhoto();commit()})();
 commit();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
