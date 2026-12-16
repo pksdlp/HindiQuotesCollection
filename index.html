@@ -123,6 +123,9 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 .tl button{background:#fff;border:1px solid var(--line);color:#1f2937}
 .gg>div{background:#e9edf2;border:1px solid var(--line)}
 .mt{color:#6b7280}
+.stp{display:flex;align-items:center;gap:10px;padding:2px 0 6px}
+.stp .chip{width:58px;padding:4px 0;text-align:center;font-size:26px;font-weight:600;line-height:1.2}
+.stp b{min-width:64px;text-align:center;font-size:17px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -154,7 +157,7 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 पर तुम्हारा नाम नहीं ।</textarea>
 <div class="row" style="margin-top:6px"><button class="chip" id="tq">📖 सुविचार चुनें</button><button class="chip" id="tlib">🗂️ लाइब्रेरी</button><button class="chip" id="tday">🌅 आज का</button></div>
 <label>फ़ॉन्ट</label><div class="fg" id="ffc"></div>
-<label for="fs">टेक्स्ट साइज़</label><input type="range" id="fs" min="60" max="160" value="100">
+<label>टेक्स्ट साइज़</label><div class="stp"><button class="chip" id="fsm" aria-label="घटाएँ">−</button><b id="fsv">100%</b><button class="chip" id="fsp" aria-label="बढ़ाएँ">+</button></div><input type="range" id="fs" min="60" max="160" value="100" hidden>
 <label>टेक्स्ट का रंग</label><div class="pal" id="tsw"></div><div class="row"><input type="color" data-k="tc" value="#ffffff" aria-label="रंग"><button class="chip" data-k="tc" data-v="">🪄 अपने-आप</button></div>
 <label>ऊपर का इमोजी</label><div class="row ec"><button class="chip" data-k="et" data-v="">कोई नहीं</button><button class="chip" data-k="et" data-v="💘💘">💘💘</button><button class="chip" data-k="et" data-v="❤️❤️">❤️❤️</button><button class="chip" data-k="et" data-v="🌹🌹">🌹🌹</button><button class="chip" data-k="et" data-v="🙏🙏">🙏🙏</button><button class="chip" data-k="et" data-v="🌸🌸">🌸🌸</button><button class="chip" data-k="et" data-v="✨✨">✨✨</button><button class="chip" data-k="et" data-v="🔥🔥">🔥🔥</button><button class="chip" data-k="et" data-v="😊😊">😊😊</button><button class="chip" data-k="et" data-v="🪔🪔">🪔🪔</button></div>
 <label>नीचे का इमोजी</label><div class="row ec"><button class="chip" data-k="eb" data-v="">कोई नहीं</button><button class="chip" data-k="eb" data-v="💘💘">💘💘</button><button class="chip" data-k="eb" data-v="❤️❤️">❤️❤️</button><button class="chip" data-k="eb" data-v="🌹🌹">🌹🌹</button><button class="chip" data-k="eb" data-v="🙏🙏">🙏🙏</button><button class="chip" data-k="eb" data-v="🌸🌸">🌸🌸</button><button class="chip" data-k="eb" data-v="✨✨">✨✨</button><button class="chip" data-k="eb" data-v="🔥🔥">🔥🔥</button><button class="chip" data-k="eb" data-v="😊😊">😊😊</button><button class="chip" data-k="eb" data-v="🪔🪔">🪔🪔</button></div>
@@ -170,7 +173,7 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 <div class="bs" id="bs-grad">
 <div class="gpv" id="gpv"></div>
 <label>ग्रेडिएंट का प्रकार</label><div class="row"><button class="chip" data-gk="linear">Linear (सीधा)</button><button class="chip" data-gk="radial">Radial (गोल)</button></div>
-<div id="gla"><label>दिशा <span id="gav"></span></label><input type="range" id="ga" min="0" max="360" step="5"><div class="row" id="gdir"></div></div>
+<div id="gla"><label>दिशा</label><div class="stp"><button class="chip" id="gam" aria-label="घटाएँ">−</button><b id="gav">160°</b><button class="chip" id="gap" aria-label="बढ़ाएँ">+</button></div><input type="range" id="ga" min="0" max="360" step="5" hidden><div class="row" id="gdir"></div></div>
 <div id="grd"><label>केंद्र की जगह</label><div class="row"><button class="chip" data-gp="c">बीच</button><button class="chip" data-gp="t">ऊपर</button><button class="chip" data-gp="b">नीचे</button><button class="chip" data-gp="l">बाएँ</button><button class="chip" data-gp="r">दाएँ</button></div></div>
 <label>रंगों की संख्या</label><div class="row"><button class="chip" data-gn="2">2 रंग</button><button class="chip" data-gn="3">3 रंग</button></div>
 <label>रंग बदलें</label><div class="hx"><input type="color" id="gc1" aria-label="पहला रंग"><input type="color" id="gc2" aria-label="दूसरा रंग"><input type="color" id="gc3" aria-label="तीसरा रंग"><button class="chip" id="grv">🔁 रंग उलटें</button></div>
@@ -197,7 +200,7 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 <label for="au">चैनल / लेखक का नाम</label><input type="text" id="au" value="Hindi Quotes Collection">
 <label for="tgl">टैगलाइन</label><input type="text" id="tgl" data-k="tg">
 <label>लोगो</label><div class="row"><label class="chip" for="lgf">🖼️ लोगो चुनें</label><input type="file" id="lgf" accept="image/*" hidden><button class="chip" id="lgx">✖ हटाएँ</button></div>
-<label>लोगो का आकार</label><input type="range" data-k="lz" min="60" max="200">
+<label>लोगो का आकार</label><div class="stp"><button class="chip" id="lzm" aria-label="घटाएँ">−</button><b id="lzv">100%</b><button class="chip" id="lzp" aria-label="बढ़ाएँ">+</button></div><input type="range" data-k="lz" min="60" max="200" hidden>
 <div class="row" style="margin-top:6px"><label class="chip"><input type="checkbox" data-k="so"> सोशल आइकॉन दिखाएँ</label></div>
 <div class="hint">नाम, टैगलाइन और आइकॉन गोल्ड फ़्रेम स्टाइल में नीचे दिखते हैं। लोगो न चुनें तो कलम-दवात का निशान दिखेगा।</div>
 </div>
@@ -379,7 +382,7 @@ $('tgrid').onclick=()=>{const g=$('grid');g.style.display=g.style.display==='blo
 const sh=$('sh'),shc=$('shc');
 const openSh=d=>{shc.innerHTML='';shc.appendChild(d);sh.classList.add('on')};
 sh.onclick=e=>{if(e.target===sh)sh.classList.remove('on')};
-const menu=(title,items)=>{const d=document.createElement('div');if(title){const l=document.createElement('label');l.textContent=title;d.appendChild(l)}items.forEach(([t,f])=>{const b=document.createElement('button');b.className='qi';b.textContent=t;b.onclick=()=>{sh.classList.remove('on');f()};d.appendChild(b)});openSh(d)};
+const menu=(title,items)=>{const d=document.createElement('div');if(title){const l=document.createElement('label');l.textContent=title;d.appendChild(l)}items.forEach(([t,f])=>{if(!f){const l=document.createElement('label');l.textContent=t;d.appendChild(l);return}const b=document.createElement('button');b.className='qi';b.textContent=t;b.onclick=()=>{sh.classList.remove('on');f()};d.appendChild(b)});openSh(d)};
 const QS=['कर्म करो, फल की चिंता मत करो।','जो बीत गया उसे भूल जाओ, आगे की सोचो।','मेहनत इतनी ख़ामोशी से करो कि सफलता शोर मचा दे।','सोच बदलो, ज़िंदगी बदल जाएगी।','हार मत मानो, क्योंकि हर रात के बाद सुबह होती है।','समय सबसे बड़ा गुरु है, जो सबको सिखा देता है।','जैसा सोचोगे, वैसा बनोगे।','भगवान के घर देर है, अंधेर नहीं।','सच्ची सफलता वही है जो दूसरों के काम आए।','गिरकर उठना ही असली जीत है।'];
 let ALLQ=QS.map(q=>({c:'प्रेरणा',q})),CATS=['प्रेरणा'];
 fetch('quotes.json').then(r=>r.json()).then(j=>{if(j&&j.quotes&&j.quotes.length){ALLQ=j.quotes;CATS=j.categories||[...new Set(j.quotes.map(x=>x.c))];if($('hv').classList.contains('on'))render()}}).catch(()=>{});
@@ -410,7 +413,7 @@ toast('फ़ोटो एक-एक करके सेव हो रही ह
 for(const f of files){await save(f,f.name);await new Promise(r=>setTimeout(r,700))}}
 $('tlib').onclick=()=>go('lib');$('tday').onclick=()=>{$('q').value=todayQ();dm()};$('tcp').onclick=()=>cp($('q').value);
 
-$('tmore').onclick=()=>menu('और विकल्प',[['📅 हफ़्ते की 7 फ़ोटो बनाएँ',()=>weekly(7)],['🔟 10 फ़ोटो एक साथ बनाएँ',()=>weekly(10)],['📝 कैप्शन और हैशटैग कॉपी',copyCap],['↶ Undo',()=>$('tu').click()],['↷ Redo',()=>$('tr').click()],['🔄 एडिटर रीसेट',()=>{if(!confirm('पक्का? एडिटर की सारी सेटिंग मिट जाएगी।'))return;ready=false;try{localStorage.removeItem(SK)}catch(e){}location.reload()}],['❓ सहायता',helpSheet]]);
+$('tmore').onclick=()=>menu('और विकल्प',[['सेव करें',null],...(saveItems()||[]),['शेयर करें',null],...(shareItems()||[]),['और',null],['📅 हफ़्ते की 7 फ़ोटो बनाएँ',()=>weekly(7)],['🔟 10 फ़ोटो एक साथ बनाएँ',()=>weekly(10)],['🔄 एडिटर रीसेट',()=>{if(!confirm('पक्का? एडिटर की सारी सेटिंग मिट जाएगी।'))return;ready=false;try{localStorage.removeItem(SK)}catch(e){}location.reload()}],['❓ सहायता',helpSheet]]);
 $('tnew').onclick=()=>{$('q').value='';dm();$('q').focus()};
 /* पीछे / आगे */
 const hist=[];let hi=-1,busy=false;
@@ -473,8 +476,10 @@ $('qph').onclick=()=>$('bgf').click();$('qtx').onclick=()=>{setTab(1);$('q').foc
 $('q').addEventListener('focus',()=>setTimeout(()=>$('q').scrollIntoView({block:'nearest'}),350));
 const hashText=()=>capText().split('\n\n').pop();
 function preview(){const d=document.createElement('div');d.innerHTML='<img alt="प्रीव्यू" style="width:100%;border-radius:12px" src="'+$('cv').toDataURL('image/jpeg',.92)+'">';openSh(d)}
-function saveSheet(){if(!photo){toast('फ़ोटो अभी बन रही है, एक पल रुकें।');return}const it=[['💾 फ़ोटो डाउनलोड / सेव',()=>save(photo,'suvichar.png')],['🗂️ गैलरी में रखें',()=>{gAdd(photo,'suvichar.png');toast('गैलरी में जुड़ गई ✅')}]];if(video)it.push(['🎬 वीडियो सेव करें',()=>save(video,'suvichar.'+vext)]);menu('सेव करें',it)}
-function shareSheet(){if(!photo){toast('फ़ोटो अभी बन रही है, एक पल रुकें।');return}const it=[['💬 WhatsApp पर भेजें',()=>waShare(photo,'suvichar.png','image/png')],['📤 दूसरे ऐप में शेयर',()=>share(photo,'suvichar.png','image/png')],['📘 Facebook / Instagram: कैप्शन कॉपी + शेयर',async()=>{await copyCap();share(photo,'suvichar.png','image/png')}],['📝 कैप्शन + हैशटैग कॉपी',copyCap],['# सिर्फ़ हैशटैग कॉपी',()=>cp(hashText(),'हैशटैग कॉपी हो गए ✅')]];if(video)it.push(['🎬 वीडियो WhatsApp पर',()=>waShare(video,'suvichar.'+vext,video.type)],['🎬 वीडियो शेयर',()=>share(video,'suvichar.'+vext,video.type)]);menu('शेयर करें',it)}
+function saveItems(){if(!photo)return null;const it=[['💾 फ़ोटो डाउनलोड / सेव',()=>save(photo,'suvichar.png')],['🗂️ गैलरी में रखें',()=>{gAdd(photo,'suvichar.png');toast('गैलरी में जुड़ गई ✅')}]];if(video)it.push(['🎬 वीडियो सेव करें',()=>save(video,'suvichar.'+vext)]);return it}
+function saveSheet(){const it=saveItems();if(!it){toast('फ़ोटो अभी बन रही है, एक पल रुकें।');return}menu('सेव करें',it)}
+function shareItems(){if(!photo)return null;const it=[['💬 WhatsApp पर भेजें',()=>waShare(photo,'suvichar.png','image/png')],['📤 दूसरे ऐप में शेयर',()=>share(photo,'suvichar.png','image/png')],['📘 Facebook / Instagram: कैप्शन कॉपी + शेयर',async()=>{await copyCap();share(photo,'suvichar.png','image/png')}],['📝 कैप्शन + हैशटैग कॉपी',copyCap],['# सिर्फ़ हैशटैग कॉपी',()=>cp(hashText(),'हैशटैग कॉपी हो गए ✅')]];if(video)it.push(['🎬 वीडियो WhatsApp पर',()=>waShare(video,'suvichar.'+vext,video.type)],['🎬 वीडियो शेयर',()=>share(video,'suvichar.'+vext,video.type)]);return it}
+function shareSheet(){const it=shareItems();if(!it){toast('फ़ोटो अभी बन रही है, एक पल रुकें।');return}menu('शेयर करें',it)}
 function helpSheet(){const d=document.createElement('div');d.innerHTML='<label>सहायता</label><p class="hint" style="font-size:14px;line-height:1.6;opacity:1">1. टेक्स्ट टैब में सुविचार लिखें, फ़ॉन्ट और इमोजी चुनें।<br>2. बैकग्राउंड टैब से रंग, ग्रेडिएंट या फ़ोटो चुनें।<br>2.5 स्टाइल टैब से गोल्ड फ़्रेम, आकार और फ़्रेम का रंग चुनें।<br>3. फ़ोटो पर टेक्स्ट को उँगली से खिसका सकते हैं।<br>4. नीचे "सेव करें" या "शेयर करें" दबाएँ।<br>5. हफ़्ते की 7 फ़ोटो और 10 फ़ोटो ⋮ मेन्यू में हैं।</p>';openSh(d)}
 $('tpv').onclick=$('apv').onclick=preview;$('asv').onclick=saveSheet;$('ash').onclick=shareSheet;
 syncUI();
@@ -630,7 +635,12 @@ function ffUI(){[...ffc.children].forEach((c,i)=>c.classList.toggle('on',i===fi)
 $('lgx').onclick=()=>{logo=null;logoSrc='';makePhoto()};
 function styUI(){$('bhx').style.display=sty==='bhakti'?'':'none';$('bdx').style.display=sty==='gold'?'none':''}
 const _tg=tg;tg=function(){_tg();styUI()};
-const _su2=syncUI;syncUI=function(){_su2();ffUI();styUI()};
+const stepFs=d=>{$('fs').value=Math.max(60,Math.min(160,+$('fs').value+d));$('fsv').textContent=$('fs').value+'%';dm()};
+$('fsm').onclick=()=>stepFs(-5);$('fsp').onclick=()=>stepFs(5);
+const stepLz=d=>{E.lz=Math.max(60,Math.min(200,+E.lz+d));syncUI();dm()};
+$('lzm').onclick=()=>stepLz(-10);$('lzp').onclick=()=>stepLz(10);
+$('gam').onclick=()=>gset(()=>E.ga=(E.ga+345)%360);$('gap').onclick=()=>gset(()=>E.ga=(E.ga+15)%360);
+const _su2=syncUI;syncUI=function(){_su2();ffUI();styUI();$('fsv').textContent=$('fs').value+'%';$('lzv').textContent=Math.round(E.lz)+'%'};
 $('ff').value=fi;sync();styUI();ffUI();syncUI();
 go('edit');
 
