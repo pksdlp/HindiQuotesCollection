@@ -144,7 +144,7 @@ input[type=range]{width:100%}
 </div>
 <div class="pn" id="p0">
 <label>स्टाइल</label><div class="row"><button class="chip on" data-y="gold">✨ गोल्ड फ़्रेम</button><button class="chip" data-y="cine">📷 फ़ोटो कार्ड</button><button class="chip" data-y="bhakti">🕉️ भक्ति कार्ड</button></div>
-<label>आकार</label><div class="row"><button class="chip" data-s="sq">वर्गाकार 1:1</button><button class="chip on" data-s="st">स्टेटस 9:16</button></div>
+<label>आकार</label><div class="row"><button class="chip on" data-s="sq">वर्गाकार 1:1</button><button class="chip" data-s="st">स्टेटस 9:16</button></div>
 <label>फ़्रेम / बॉर्डर का रंग</label><div class="row"><input type="color" data-k="bc" value="#d9a93a" aria-label="रंग"><button class="chip" data-k="bc" data-v="">🪄 अपने-आप</button></div>
 <div id="bdx"><label>बॉर्डर</label><div class="row"><button class="chip" data-k="bd" data-v="none">कोई नहीं</button><button class="chip" data-k="bd" data-v="simple">साधारण</button><button class="chip" data-k="bd" data-v="gold">गोल्डन</button><button class="chip" data-k="bd" data-v="frame">आकर्षक फ़्रेम</button></div></div>
 <div id="bhx"><label>थीम रंग</label><div class="row" id="th"></div>
@@ -186,8 +186,8 @@ const T=[
 {n:'केसरिया',bg:['#ffd89b','#f6a04d'],tx:'#4a1000',ac:'#8a0f0f',band:'#a33a00',bt:'#fff0cf',au:'#6b0a0a'},
 {n:'रात्रि',bg:['#2a0a0a','#5b0f0f'],tx:'#fff1cf',ac:'#f0c050',band:'#1a0505',bt:'#f0c050',au:'#f0c050'},
 {n:'हरा',bg:['#f1f8e6','#cfe8b0'],tx:'#1c4a12',ac:'#c99a2e',band:'#1f5a14',bt:'#fff3c8',au:'#1c4a12'}];
-const DE={tc:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',vd:0,vz:1,bm:'solid',sc:'#000000',gk:'linear',ga:160,gp:'c',gn:3,g1:'#ff9a3c',g2:'#c2185b',g3:'#2a0a45',bc:'',et:'💘💘',eb:'❤️❤️',tg:'सच्चे विचार, बेहतर जीवन!',so:1},E={...DE};
-let theme=0,size='st',photo=null,bgSrc='',logoSrc='',ready=false,video=null,vext='webm',voice=null,AC=null;
+const DE={tc:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',vd:0,vz:1,bm:'solid',sc:'#000000',gk:'linear',ga:160,gp:'c',gn:3,g1:'#ff9a3c',g2:'#c2185b',g3:'#2a0a45',bc:'',et:'',eb:'',tg:'सच्चे विचार, बेहतर जीवन!',so:1},E={...DE};
+let theme=0,size='sq',photo=null,bgSrc='',logoSrc='',ready=false,video=null,vext='webm',voice=null,AC=null;
 T.forEach((t,i)=>{const b=document.createElement('button');b.className='chip sw'+(i?'':' on');b.title=t.n;b.style.background=t.bg[1];b.onclick=()=>{theme=i;[...$('th').children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};$('th').appendChild(b)});
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{size=b.dataset.s;document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c===b))});
 const msg=t=>$('st').textContent=t;
