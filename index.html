@@ -5,7 +5,7 @@
 <title>सुविचार लैब</title>
 <meta name="claude:search" content="सुविचार लैब: हिंदी सुविचार की फ़ोटो और वीडियो बनाने का एडिटर। ऊपर टूलबार, बीच में कैनवास और नीचे थीम, टेक्स्ट, बैकग्राउंड, लोगो और वीडियो के टैब, PixelLab जैसा इंटरफ़ेस। Quote maker, status editor.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&family=Mukta:wght@800&family=Yatra+One&family=Rozha+One&family=Kalam:wght@700&family=Baloo+2:wght@700&family=Khand:wght@700&family=Eczar:wght@700&family=Amita:wght@700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&family=Mukta:wght@800&family=Yatra+One&family=Rozha+One&family=Kalam:wght@700&family=Baloo+2:wght@700&family=Khand:wght@700&family=Eczar:wght@700&family=Amita:wght@700&family=Tiro+Devanagari+Hindi&family=Baloo+Bhai+2:wght@700&family=Yantramanav:wght@700&family=Palanquin+Dark:wght@600&family=Poppins:wght@600&family=Sarala:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--top:#141414;--stage:#1b1b1b;--panel:#232323;--ink:#f1ece0;--line:#454033;--acc:#e0b64a;--onacc:#1a1a1a;--in:#2c2c2c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -77,6 +77,9 @@ input[type=range]{width:100%}
 .cmb button{flex:none;min-width:96px;height:56px;border-radius:12px;border:2px solid var(--line);font:700 13px/1.2 Hind,sans-serif;cursor:pointer;padding:4px 8px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .cr{font-size:13px;font-weight:600;margin:4px 0}
 .tcc{min-width:74px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 8px}
+.fg .chip{padding:6px 2px;text-align:center;font-size:17px;line-height:1.35;overflow:hidden;border-radius:12px}
+.ec .chip{padding:4px 10px;font-size:20px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141414">
@@ -85,26 +88,30 @@ input[type=range]{width:100%}
 <body>
 <div id="top"><button class="ib" id="thome" title="वापस">←</button><b class="ttl">नया सुविचार</b><button class="ib" id="tu" title="Undo">↶</button><button class="ib" id="tr" title="Redo">↷</button><button class="ib" id="tpv" title="Preview">👁</button><button class="ib" id="tmore" title="और">⋮</button></div>
 <div id="stage"><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas><div id="grid"></div></div></div>
-<div id="qc"><button id="qsz"><b>📐</b>आकार</button><button id="qph"><b>🖼️</b>फ़ोटो बदलें</button><button id="qtx"><b>✏️</b>टेक्स्ट</button><button id="qu"><b>↶</b>Undo</button><button id="qr"><b>↷</b>Redo</button><button id="tz"><b>🔍</b>ज़ूम</button><button id="tgrid"><b>▦</b>ग्रिड</button></div>
+<div id="qc"><button id="qsz"><b>📐</b>आकार</button><button id="qph"><b>🖼️</b>फ़ोटो बदलें</button><button id="qtx"><b>✏️</b>टेक्स्ट</button><button id="qu"><b>↶</b>Undo</button><button id="qr"><b>↷</b>Redo</button></div>
 <div id="toast"></div>
-<div id="pnl">
-<div class="pn" id="p0">
-<label>डिज़ाइन चुनें</label><div id="tpr"></div>
-<label>थीम रंग</label><div class="row" id="th"></div>
-<label>स्टाइल</label><div class="row"><button class="chip on" data-y="cine">सिनेमैटिक फ़ोटो</button><button class="chip" data-y="bhakti">भक्ति कार्ड</button></div>
-<label>फ़ोटो का आकार</label><div class="row"><button class="chip on" data-s="sq">वर्गाकार 1:1</button><button class="chip" data-s="st">स्टेटस 9:16</button></div>
+<div id="legacy" hidden>
+<button id="tz"></button><button id="tgrid"></button><select id="ff"></select>
+<button id="tnew"></button><button id="tcp"></button><button id="trp"></button><div id="tpr"></div>
+<div class="row"><button class="chip" data-k="al" data-v="l"></button><button class="chip" data-k="al" data-v="c"></button><button class="chip" data-k="al" data-v="r"></button></div>
+<div class="row"><button class="chip" data-k="tp" data-v="auto"></button><button class="chip" data-k="tp" data-v="top"></button><button class="chip" data-k="tp" data-v="mid"></button><button class="chip" data-k="tp" data-v="bot"></button></div>
+<input type="range" data-k="ta" min=".2" max="1" step=".05"><input type="range" data-k="ls" min=".8" max="1.6" step=".05">
+<label class="chip"><input type="checkbox" data-k="sh"></label><label class="chip"><input type="checkbox" data-k="ol"></label>
+<div class="row"><button class="chip" data-k="or" data-v=""></button><button class="chip" data-k="or" data-v="ॐ"></button><button class="chip" data-k="or" data-v="🪔"></button><button class="chip" data-k="or" data-v="श्रीराम"></button><button class="chip" data-k="or" data-v="❀"></button></div>
+<input type="range" data-k="bb" min="50" max="150"><input type="range" data-k="bl" min="0" max="12">
+<input type="range" data-k="lo" min=".2" max="1" step=".05">
+<div class="row"><button class="chip on" data-l="round"></button><button class="chip" data-l="square"></button><button class="chip" data-l="png"></button></div>
+<div class="row"><button class="chip" data-k="lp" data-v="bc"></button><button class="chip" data-k="lp" data-v="bl"></button><button class="chip" data-k="lp" data-v="br"></button><button class="chip" data-k="lp" data-v="tl"></button><button class="chip" data-k="lp" data-v="tr"></button></div>
 </div>
+<div id="pnl">
 <div class="pn on" id="p1">
 <label for="q">सुविचार</label><textarea id="q">कर्म करो, फल की चिंता मत करो। सच्चा सुख सेवा और संतोष में है।</textarea>
-<div class="row" style="margin-top:6px"><button class="chip" id="tq">📖 सुविचार चुनें</button><button class="chip" id="tlib">🗂️ लाइब्रेरी</button><button class="chip" id="tday">🌅 आज का</button><button class="chip" id="tnew">✍️ नया लिखें</button><button class="chip" id="tcp">📋 कॉपी</button></div>
-<label for="ff">फ़ॉन्ट</label><select id="ff"></select>
-<label for="fs">टेक्स्ट साइज़ (छोटा / बड़ा)</label><input type="range" id="fs" min="60" max="160" value="100">
-<label>टेक्स्ट का रंग</label><div class="row"><input type="color" data-k="tc" value="#ffffff" aria-label="रंग"><button class="chip" data-k="tc" data-v="">थीम वाला रंग</button></div>
-<label>अलाइनमेंट</label><div class="row"><button class="chip" data-k="al" data-v="l">बाएँ</button><button class="chip" data-k="al" data-v="c">बीच</button><button class="chip" data-k="al" data-v="r">दाएँ</button></div>
-<label>ऊँचाई पर जगह</label><div class="row"><button class="chip" data-k="tp" data-v="auto">अपने-आप</button><button class="chip" data-k="tp" data-v="top">ऊपर</button><button class="chip" data-k="tp" data-v="mid">बीच</button><button class="chip" data-k="tp" data-v="bot">नीचे</button></div>
-<label>पारदर्शिता</label><input type="range" data-k="ta" min=".2" max="1" step=".05">
-<label>लाइन स्पेसिंग</label><input type="range" data-k="ls" min=".8" max="1.6" step=".05">
-<div class="row" style="margin-top:6px"><label class="chip"><input type="checkbox" data-k="sh"> छाया</label><label class="chip"><input type="checkbox" data-k="ol"> आउटलाइन</label><button class="chip" id="trp">📍 जगह रीसेट</button></div>
+<div class="row" style="margin-top:6px"><button class="chip" id="tq">📖 सुविचार चुनें</button><button class="chip" id="tlib">🗂️ लाइब्रेरी</button><button class="chip" id="tday">🌅 आज का</button></div>
+<label>फ़ॉन्ट</label><div class="fg" id="ffc"></div>
+<label for="fs">टेक्स्ट साइज़</label><input type="range" id="fs" min="60" max="160" value="100">
+<label>टेक्स्ट का रंग</label><div class="pal" id="tsw"></div><div class="row"><input type="color" data-k="tc" value="#ffffff" aria-label="रंग"><button class="chip" data-k="tc" data-v="">🪄 अपने-आप</button></div>
+<label>ऊपर का इमोजी</label><div class="row ec"><button class="chip" data-k="et" data-v="">कोई नहीं</button><button class="chip" data-k="et" data-v="💘💘">💘💘</button><button class="chip" data-k="et" data-v="❤️❤️">❤️❤️</button><button class="chip" data-k="et" data-v="🌹🌹">🌹🌹</button><button class="chip" data-k="et" data-v="🙏🙏">🙏🙏</button><button class="chip" data-k="et" data-v="🌸🌸">🌸🌸</button><button class="chip" data-k="et" data-v="✨✨">✨✨</button><button class="chip" data-k="et" data-v="🔥🔥">🔥🔥</button><button class="chip" data-k="et" data-v="😊😊">😊😊</button><button class="chip" data-k="et" data-v="🪔🪔">🪔🪔</button></div>
+<label>नीचे का इमोजी</label><div class="row ec"><button class="chip" data-k="eb" data-v="">कोई नहीं</button><button class="chip" data-k="eb" data-v="💘💘">💘💘</button><button class="chip" data-k="eb" data-v="❤️❤️">❤️❤️</button><button class="chip" data-k="eb" data-v="🌹🌹">🌹🌹</button><button class="chip" data-k="eb" data-v="🙏🙏">🙏🙏</button><button class="chip" data-k="eb" data-v="🌸🌸">🌸🌸</button><button class="chip" data-k="eb" data-v="✨✨">✨✨</button><button class="chip" data-k="eb" data-v="🔥🔥">🔥🔥</button><button class="chip" data-k="eb" data-v="😊😊">😊😊</button><button class="chip" data-k="eb" data-v="🪔🪔">🪔🪔</button></div>
 <div class="hint">टेक्स्ट को फ़ोटो पर उँगली से खिसकाकर सही जगह रखें।</div>
 </div>
 <div class="pn" id="p2">
@@ -131,23 +138,22 @@ input[type=range]{width:100%}
 <label>टेक्स्ट और बैकग्राउंड का मेल</label>
 <div class="cr" id="cr"></div><div class="row" id="tcs"></div>
 <div class="hint">तैयार जोड़ी (बैकग्राउंड + टेक्स्ट रंग)</div><div class="cmb" id="cmb"></div>
-<label>ब्राइटनेस</label><input type="range" data-k="bb" min="50" max="150">
-<label>ब्लर</label><input type="range" data-k="bl" min="0" max="12">
 </div>
-<div class="pn" id="p5">
-<label>बॉर्डर</label><div class="row"><button class="chip" data-k="bd" data-v="none">कोई नहीं</button><button class="chip" data-k="bd" data-v="simple">साधारण</button><button class="chip" data-k="bd" data-v="gold">गोल्डन</button><button class="chip" data-k="bd" data-v="frame">आकर्षक फ़्रेम</button></div>
-<label>बॉर्डर / फ़्रेम का रंग</label><div class="row"><input type="color" data-k="bc" value="#e0b64a" aria-label="रंग"><button class="chip" data-k="bc" data-v="">अपने-आप / थीम वाला</button></div>
-<label>सजावटी चिह्न</label><div class="row"><button class="chip" data-k="or" data-v="">कोई नहीं</button><button class="chip" data-k="or" data-v="ॐ">ॐ</button><button class="chip" data-k="or" data-v="🪔">🪔 दीपक</button><button class="chip" data-k="or" data-v="श्रीराम">श्रीराम</button><button class="chip" data-k="or" data-v="❀">❀ फूल</button></div>
-<div class="hint">कम सजावट ज़्यादा सुंदर लगती है।</div>
+<div class="pn" id="p0">
+<label>स्टाइल</label><div class="row"><button class="chip on" data-y="gold">✨ गोल्ड फ़्रेम</button><button class="chip" data-y="cine">📷 फ़ोटो कार्ड</button><button class="chip" data-y="bhakti">🕉️ भक्ति कार्ड</button></div>
+<label>आकार</label><div class="row"><button class="chip" data-s="sq">वर्गाकार 1:1</button><button class="chip on" data-s="st">स्टेटस 9:16</button></div>
+<label>फ़्रेम / बॉर्डर का रंग</label><div class="row"><input type="color" data-k="bc" value="#d9a93a" aria-label="रंग"><button class="chip" data-k="bc" data-v="">🪄 अपने-आप</button></div>
+<div id="bdx"><label>बॉर्डर</label><div class="row"><button class="chip" data-k="bd" data-v="none">कोई नहीं</button><button class="chip" data-k="bd" data-v="simple">साधारण</button><button class="chip" data-k="bd" data-v="gold">गोल्डन</button><button class="chip" data-k="bd" data-v="frame">आकर्षक फ़्रेम</button></div></div>
+<div id="bhx"><label>थीम रंग</label><div class="row" id="th"></div>
+<label for="hd">ऊपर की पंक्ति (भक्ति कार्ड में)</label><input type="text" id="hd" value="॥ श्री गणेशाय नमः ॥"></div>
 </div>
 <div class="pn" id="p3">
 <label for="au">चैनल / लेखक का नाम</label><input type="text" id="au" value="Hindi Quotes Collection">
-<label for="hd">ऊपर की पंक्ति (भक्ति कार्ड में)</label><input type="text" id="hd" value="॥ श्री गणेशाय नमः ॥">
-<label>लोगो</label><div class="row"><label class="chip" for="lgf">🖼️ लोगो चुनें</label><input type="file" id="lgf" accept="image/*" hidden><button class="chip on" data-l="round">गोल</button><button class="chip" data-l="square">चौकोर</button><button class="chip" data-l="png">PNG जैसा</button></div>
+<label for="tgl">टैगलाइन</label><input type="text" id="tgl" data-k="tg">
+<label>लोगो</label><div class="row"><label class="chip" for="lgf">🖼️ लोगो चुनें</label><input type="file" id="lgf" accept="image/*" hidden><button class="chip" id="lgx">✖ हटाएँ</button></div>
 <label>लोगो का आकार</label><input type="range" data-k="lz" min="60" max="200">
-<label>लोगो की पारदर्शिता</label><input type="range" data-k="lo" min=".2" max="1" step=".05">
-<label>लोगो और नाम की जगह</label><div class="row"><button class="chip" data-k="lp" data-v="bc">नीचे बीच</button><button class="chip" data-k="lp" data-v="bl">नीचे बाएँ</button><button class="chip" data-k="lp" data-v="br">नीचे दाएँ</button><button class="chip" data-k="lp" data-v="tl">ऊपर बाएँ</button><button class="chip" data-k="lp" data-v="tr">ऊपर दाएँ</button></div>
-<div class="hint">लोगो और नाम सिनेमैटिक स्टाइल में फ़ोटो पर दिखते हैं।</div>
+<div class="row" style="margin-top:6px"><label class="chip"><input type="checkbox" data-k="so"> सोशल आइकॉन दिखाएँ</label></div>
+<div class="hint">नाम, टैगलाइन और आइकॉन गोल्ड फ़्रेम स्टाइल में नीचे दिखते हैं। लोगो न चुनें तो कलम-दवात का निशान दिखेगा।</div>
 </div>
 <div class="pn" id="p4">
 <label>वीडियो की अवधि</label><div class="row"><button class="chip" data-k="vd" data-v="0">अपने-आप</button><button class="chip" data-k="vd" data-v="10">10 सेकंड</button><button class="chip" data-k="vd" data-v="15">15 सेकंड</button><button class="chip" data-k="vd" data-v="30">30 सेकंड</button><button class="chip" data-k="vd" data-v="60">60 सेकंड</button></div>
@@ -161,10 +167,9 @@ input[type=range]{width:100%}
 </div>
 </div>
 <div id="tabs">
-<button class="tb" data-p="0"><b>🎨</b>डिज़ाइन</button>
 <button class="tb on" data-p="1"><b>Aa</b>टेक्स्ट</button>
-<button class="tb" data-p="2"><b>🖼️</b>बैकग्राउंड</button>
-<button class="tb" data-p="5"><b>✨</b>सजावट</button>
+<button class="tb" data-p="2"><b>🎨</b>बैकग्राउंड</button>
+<button class="tb" data-p="0"><b>✨</b>स्टाइल</button>
 <button class="tb" data-p="3"><b>🏷️</b>लोगो</button>
 <button class="tb" data-p="4"><b>🎬</b>वीडियो</button>
 </div>
@@ -178,8 +183,8 @@ const T=[
 {n:'केसरिया',bg:['#ffd89b','#f6a04d'],tx:'#4a1000',ac:'#8a0f0f',band:'#a33a00',bt:'#fff0cf',au:'#6b0a0a'},
 {n:'रात्रि',bg:['#2a0a0a','#5b0f0f'],tx:'#fff1cf',ac:'#f0c050',band:'#1a0505',bt:'#f0c050',au:'#f0c050'},
 {n:'हरा',bg:['#f1f8e6','#cfe8b0'],tx:'#1c4a12',ac:'#c99a2e',band:'#1f5a14',bt:'#fff3c8',au:'#1c4a12'}];
-const DE={tc:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',vd:0,vz:1,bm:'theme',sc:'#1b2a6b',gk:'linear',ga:160,gp:'c',gn:3,g1:'#ff9a3c',g2:'#c2185b',g3:'#2a0a45',bc:''},E={...DE};
-let theme=0,size='sq',photo=null,bgSrc='',logoSrc='',ready=false,video=null,vext='webm',voice=null,AC=null;
+const DE={tc:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',vd:0,vz:1,bm:'solid',sc:'#000000',gk:'linear',ga:160,gp:'c',gn:3,g1:'#ff9a3c',g2:'#c2185b',g3:'#2a0a45',bc:'',et:'💘💘',eb:'❤️❤️',tg:'सच्चे विचार, बेहतर जीवन!',so:1},E={...DE};
+let theme=0,size='st',photo=null,bgSrc='',logoSrc='',ready=false,video=null,vext='webm',voice=null,AC=null;
 T.forEach((t,i)=>{const b=document.createElement('button');b.className='chip sw'+(i?'':' on');b.title=t.n;b.style.background=t.bg[1];b.onclick=()=>{theme=i;[...$('th').children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};$('th').appendChild(b)});
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{size=b.dataset.s;document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c===b))});
 const msg=t=>$('st').textContent=t;
@@ -187,7 +192,7 @@ const dims=w=>size==='sq'?[w,w]:[w,Math.round(w*16/9)];
 const fonts=()=>Promise.all([document.fonts.load('40px "Tiro Devanagari Hindi"','सुविचार'),document.fonts.load('700 40px Hind','सुविचार')]).catch(()=>{});
 function wrap(x,text,maxW){const ws=text.trim().split(/\s+/).filter(Boolean),L=[];let c=[];for(const w of ws){if(c.length&&x.measureText([...c,w].join(' ')).width>maxW){L.push(c);c=[w]}else c.push(w)}if(c.length)L.push(c);return L}
 const cl=v=>Math.max(0,Math.min(1,v));
-function draw(x,w,h,p){setCT();if(sty==='cine')return cine(x,w,h,p);
+function draw(x,w,h,p){setCT();if(sty==='gold')return gold(x,w,h,p);if(sty==='cine')return cine(x,w,h,p);
 const u=w/1080,th=T[theme],tall=h>w;
 if(E.bm!=='theme')cFill(x,w,h);else{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);x.fillStyle=g;x.fillRect(0,0,w,h)}
 const bh=h*(tall?0.085:0.13);x.fillStyle=th.band;x.fillRect(0,0,w,bh);x.fillStyle=th.ac;x.fillRect(0,bh,w,9*u);
@@ -205,7 +210,7 @@ x.beginPath();x.moveTo(w/2-230*u,oy);x.lineTo(w/2-30*u,oy);x.moveTo(w/2+30*u,oy)
 x.fillStyle=E.bc||th.ac;x.beginPath();x.moveTo(w/2,oy-16*u);x.lineTo(w/2+16*u,oy);x.lineTo(w/2,oy+16*u);x.lineTo(w/2-16*u,oy);x.fill();
 const au=$('au').value.trim();if(au){x.textAlign='center';x.fillStyle=E.bm!=='theme'?cT:th.au;x.font='600 '+(52*u)+'px Hind,sans-serif';x.fillText('— '+au,w/2,h-135*u)}
 x.globalAlpha=1;decor(x,w,h,u,th,tall)}
-let sty='cine',bg=null,cT='#ffffff',cL=false;
+let sty='gold',bg=null,cT='#ffffff',cL=false;
 document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{sty=b.dataset.y;document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c===b))});
 function rr(x,a,b,c,d,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,r);else x.rect(a,b,c,d);x.fill()}
 function cine(x,w,h,p){const u=w/1080,tall=h>w,th=T[theme],cust=E.bm!=='theme';
@@ -228,18 +233,18 @@ l.forEach((t,k)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a*E.ta;x.fillStyle
 x.globalAlpha=cl((p-.82)/.1);footer(x,w,h,u,nm);x.globalAlpha=1;decor(x,w,h,u,th,tall)}
 const bm=t=>$('bst').textContent=t;
 function setBg(src){return new Promise(res=>{const im=new Image();im.onload=()=>{bg=im;bgSrc=src;res(true)};im.onerror=()=>res(false);im.src=src})}
-$('bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{if(await setBg(await shrink(r.result,1080,'image/jpeg',.85))){E.bm='theme';sty='cine';document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y==='cine'));bm('फ़ोटो जुड़ गई।');makePhoto()}else bm('यह फ़ोटो नहीं खुल सकी।')};r.readAsDataURL(f)};
+$('bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{if(await setBg(await shrink(r.result,1080,'image/jpeg',.85))){E.bm='theme';if(sty!=='gold')sty='cine';document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y==='cine'));bm('फ़ोटो जुड़ गई।');makePhoto()}else bm('यह फ़ोटो नहीं खुल सकी।')};r.readAsDataURL(f)};
 $('bai').onclick=async()=>{const q=$('q').value.trim();if(!q)return;$('bai').disabled=true;bm('AI सुविचार के हिसाब से बैकग्राउंड बना रहा है...');
 try{const s=await (window.claude&&window.claude.use?window.claude.use('sample'):null);if(!s){bm('AI यहाँ उपलब्ध नहीं है। अपनी फ़ोटो अपलोड करें।');$('bai').disabled=false;return}
 const r=await s.json('नीचे दिए हिंदी सुविचार के भाव के अनुसार सिनेमैटिक बैकग्राउंड बनाओ। सिर्फ़ JSON लौटाओ: {"prompt":"...","svg":"..."}. prompt: अंग्रेज़ी में 60 से 90 शब्दों का फ़ोटोरियल AI इमेज प्रॉम्प्ट (portrait 4:5, dramatic cinematic lighting, no text). svg: एक पूरा <svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg"> जिसमें सुविचार के भाव का प्रतीकात्मक दृश्य हो (gradients, glow, सिल्हूट, पहाड़, सूरज, पथ, पेड़, तारे आदि), बिना किसी टेक्स्ट के, नीचे का 40 प्रतिशत हिस्सा गहरा रहे, 2500 अक्षरों के अंदर। सुविचार: '+q);
 const svg=String(r.svg).replace(/<svg([^>]*)>/,(m,a)=>'<svg'+a.replace(/\s(width|height)="[^"]*"/g,'')+' width="1080" height="1080">');
-if(await setBg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))){E.bm='theme';sty='cine';document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y==='cine'));bm('AI बैकग्राउंड तैयार!');await makePhoto()}else bm('बैकग्राउंड नहीं बन सका, फिर कोशिश करें।');
+if(await setBg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))){E.bm='theme';if(sty!=='gold')sty='cine';document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y==='cine'));bm('AI बैकग्राउंड तैयार!');await makePhoto()}else bm('बैकग्राउंड नहीं बन सका, फिर कोशिश करें।');
 $('pr').value=r.prompt||'';$('pr').hidden=!r.prompt;if(r.prompt)bm($('st').textContent||'AI बैकग्राउंड तैयार! असली फ़ोटो जैसा चाहिए तो नीचे का प्रॉम्प्ट किसी AI इमेज ऐप में डालें और फ़ोटो अपलोड करें।')
 }catch(e){bm('AI बैकग्राउंड नहीं बन सका'+(e&&e.code==='not_granted'?' (अनुमति नहीं मिली)':'')+'।')}
 $('bai').disabled=false};
 $('pr').onclick=()=>$('pr').select();
-const FO=[['Hind','700','हिंद (बोल्ड)'],['Mukta','800','मुक्ता'],['Yatra One','400','यात्रा'],['Rozha One','400','रोज़ा'],['Kalam','700','कलम (हस्तलिपि)'],['Baloo 2','700','बालू'],['Khand','700','खंड'],['Eczar','700','एकज़ार'],['Amita','700','अमिता'],['Tiro Devanagari Hindi','400','तिरो (क्लासिक)']];
-let logo=null,lshape='round',bgi=0,fi=0,tm;
+const FO=[['Hind','700','हिंद (बोल्ड)'],['Mukta','800','मुक्ता'],['Yatra One','400','यात्रा'],['Rozha One','400','रोज़ा'],['Kalam','700','कलम (हस्तलिपि)'],['Baloo 2','700','बालू'],['Khand','700','खंड'],['Eczar','700','एकज़ार'],['Amita','700','अमिता'],['Tiro Devanagari Hindi','400','तिरो (क्लासिक)'],['Baloo Bhai 2','700','बालू भाई (गोल)'],['Yantramanav','700','यंत्रमानव'],['Palanquin Dark','600','पालकी'],['Poppins','600','पॉपिन्स'],['Sarala','700','सरला']];
+let logo=null,lshape='round',bgi=0,fi=FO.findIndex(f=>f[0]==='Baloo Bhai 2'),tm;
 const QF=s=>FO[fi][1]+' '+s+'px \''+FO[fi][0]+'\',sans-serif';
 const FM=()=>$('fs').value/100;
 const loadF=()=>document.fonts.load(QF(40),'सुविचार').catch(()=>{});
@@ -260,7 +265,7 @@ else if(t==='glow'){const l=x.createRadialGradient(w/2,h*.4,0,w/2,h*.4,w*.7);l.a
 else{for(let k=0;k<7;k++){const l=x.createLinearGradient(0,0,0,h);l.addColorStop(0,c);l.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.12+R()*.15;x.fillStyle=l;const q=w*(.1+R()*.8);x.beginPath();x.moveTo(q-20*u,0);x.lineTo(q+20*u,0);x.lineTo(q+(R()-.5)*400*u+120*u,h);x.lineTo(q+(R()-.5)*400*u-120*u,h);x.fill()}x.globalAlpha=1;x.fillStyle='#02060a';for(let k=0;k<9;k++){const tx=w*(k/8)+(R()-.5)*60*u,ht=h*(.25+R()*.25);x.beginPath();x.moveTo(tx-70*u,h);x.lineTo(tx,h-ht);x.lineTo(tx+70*u,h);x.fill()}}}
 function tg(){const on=sty==='bhakti',l=document.querySelector('label[for=hd]');$('hd').style.display=on?'':'none';l.style.display=on?'':'none';l.textContent='ऊपर की पंक्ति (भक्ति कार्ड में)'}
 const sync=()=>{document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y===sty));tg()};
-BG.forEach((b,i)=>{const c=document.createElement('canvas');c.width=c.height=90;c.title=b[0];c.dataset.t=b[1];c.style.cssText='width:100%;border:3px solid var(--line);border-radius:8px;cursor:pointer';bgDraw(c.getContext('2d'),90,90,i);c.onclick=()=>{bg=null;bgi=i;E.bm='theme';sty='cine';sync();bgUI();makePhoto()};$('bgg').appendChild(c)});
+BG.forEach((b,i)=>{const c=document.createElement('canvas');c.width=c.height=90;c.title=b[0];c.dataset.t=b[1];c.style.cssText='width:100%;border:3px solid var(--line);border-radius:8px;cursor:pointer';bgDraw(c.getContext('2d'),90,90,i);c.onclick=()=>{bg=null;bgi=i;E.bm='theme';if(sty!=='gold')sty='cine';sync();bgUI();makePhoto()};$('bgg').appendChild(c)});
 function footer(x,w,h,u,nm){const ts=44*u,lg=logo;if(!nm&&!lg)return;x.font='700 '+ts+'px Hind,sans-serif';x.textBaseline='middle';const tw=nm?x.measureText(nm).width:0,lh=ts*1.5*E.lz/100,lw=lg?lh*(lshape==='png'?lg.width/lg.height:1):0,gap=(nm&&lg)?16*u:0,cy=(E.lp[0]==='t'?80*u:h-72*u),tt=lw+gap+tw;let px=E.lp[1]==='l'?40*u:E.lp[1]==='r'?w-40*u-tt:(w-tt)/2;
 if(lg){x.save();x.globalAlpha*=E.lo;x.beginPath();if(lshape==='round')x.arc(px+lw/2,cy,lh/2,0,7);else if(lshape==='square')x.rect(px,cy-lh/2,lw,lh);else x.rect(px,cy-lh/2,lw,lh);x.clip();const s=lshape==='png'?lh/lg.height:Math.max(lw/lg.width,lh/lg.height),dw=lg.width*s,dh=lg.height*s;x.drawImage(lg,px+(lw-dw)/2,cy-dh/2,dw,dh);x.restore();px+=lw+gap}
 if(nm){x.textAlign='left';x.fillStyle=cL?cT:'#ffe9b8';x.fillText(nm,px,cy)}}
@@ -390,7 +395,7 @@ document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c.datas
 document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y===sty));
 document.querySelectorAll('[data-l]').forEach(c=>c.classList.toggle('on',c.dataset.l===lshape));
 tg();
-Object.assign(E,d.E||{});syncUI();if(d.bg)await setBg(d.bg);
+Object.assign(E,d.E||{});if(!d.E||!d.E.bm)E.bm='theme';syncUI();if(d.bg)await setBg(d.bg);
 if(d.logo)await new Promise(r=>{const im=new Image();im.onload=()=>{logo=im;logoSrc=d.logo;r()};im.onerror=r;im.src=d.logo});
 ready=true;await makePhoto();commit()})();
 
@@ -423,7 +428,7 @@ const hashText=()=>capText().split('\n\n').pop();
 function preview(){const d=document.createElement('div');d.innerHTML='<img alt="प्रीव्यू" style="width:100%;border-radius:12px" src="'+$('cv').toDataURL('image/jpeg',.92)+'">';openSh(d)}
 function saveSheet(){if(!photo){toast('फ़ोटो अभी बन रही है, एक पल रुकें।');return}const it=[['💾 फ़ोटो डाउनलोड / सेव',()=>save(photo,'suvichar.png')],['🗂️ गैलरी में रखें',()=>{gAdd(photo,'suvichar.png');toast('गैलरी में जुड़ गई ✅')}]];if(video)it.push(['🎬 वीडियो सेव करें',()=>save(video,'suvichar.'+vext)]);menu('सेव करें',it)}
 function shareSheet(){if(!photo){toast('फ़ोटो अभी बन रही है, एक पल रुकें।');return}const it=[['💬 WhatsApp पर भेजें',()=>waShare(photo,'suvichar.png','image/png')],['📤 दूसरे ऐप में शेयर',()=>share(photo,'suvichar.png','image/png')],['📘 Facebook / Instagram: कैप्शन कॉपी + शेयर',async()=>{await copyCap();share(photo,'suvichar.png','image/png')}],['📝 कैप्शन + हैशटैग कॉपी',copyCap],['# सिर्फ़ हैशटैग कॉपी',()=>cp(hashText(),'हैशटैग कॉपी हो गए ✅')]];if(video)it.push(['🎬 वीडियो WhatsApp पर',()=>waShare(video,'suvichar.'+vext,video.type)],['🎬 वीडियो शेयर',()=>share(video,'suvichar.'+vext,video.type)]);menu('शेयर करें',it)}
-function helpSheet(){const d=document.createElement('div');d.innerHTML='<label>सहायता</label><p class="hint" style="font-size:14px;line-height:1.6;opacity:1">1. टेक्स्ट टैब में सुविचार लिखें या चुनें।<br>2. डिज़ाइन टैब से डिज़ाइन और आकार चुनें।<br>3. फ़ोटो पर टेक्स्ट को उँगली से खिसका सकते हैं।<br>4. नीचे "सेव करें" या "शेयर करें" दबाएँ।<br>5. हफ़्ते की 7 फ़ोटो और 10 फ़ोटो ⋮ मेन्यू में हैं।</p>';openSh(d)}
+function helpSheet(){const d=document.createElement('div');d.innerHTML='<label>सहायता</label><p class="hint" style="font-size:14px;line-height:1.6;opacity:1">1. टेक्स्ट टैब में सुविचार लिखें, फ़ॉन्ट और इमोजी चुनें।<br>2. बैकग्राउंड टैब से रंग, ग्रेडिएंट या फ़ोटो चुनें।<br>2.5 स्टाइल टैब से गोल्ड फ़्रेम, आकार और फ़्रेम का रंग चुनें।<br>3. फ़ोटो पर टेक्स्ट को उँगली से खिसका सकते हैं।<br>4. नीचे "सेव करें" या "शेयर करें" दबाएँ।<br>5. हफ़्ते की 7 फ़ोटो और 10 फ़ोटो ⋮ मेन्यू में हैं।</p>';openSh(d)}
 $('tpv').onclick=$('apv').onclick=preview;$('asv').onclick=saveSheet;$('ash').onclick=shareSheet;
 syncUI();
 
@@ -521,6 +526,64 @@ GPR.forEach(([n,c1,c2,c3])=>{const b=document.createElement('button');b.textCont
 CMB.forEach(([n,bgc,tx])=>{const b=document.createElement('button');b.innerHTML='Aa<br>'+n;b.style.background=bgc;b.style.color=tx;b.style.textShadow='none';b.onclick=()=>{E.sc=bgc;E.tc=tx;E.bm='solid';bvw='solid';addRecent(bgc);syncUI();dm()};$('cmb').appendChild(b)});
 const _su=syncUI;syncUI=function(){_su();bgUI()};
 bgUI();
+
+/* ---- गोल्ड फ़्रेम स्टाइल और सरल इंटरफ़ेस ---- */
+function gdia(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r*.6,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r*.6,cy);x.closePath();x.fill()}
+function gspi(x,cx,cy,R,dir){x.beginPath();for(let t=0;t<=1.001;t+=.02){const a=dir*t*4.6*Math.PI+.6,r=R*(1-t*.88),px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;t?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+function gleaf(x,cx,cy,ang,len,wd){x.save();x.translate(cx,cy);x.rotate(ang);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.5,-wd,len,0);x.quadraticCurveTo(len*.5,wd,0,0);x.fill();x.restore()}
+function gcorner(x,u){x.lineWidth=5*u;gspi(x,98*u,98*u,66*u,1);x.lineWidth=3.5*u;gspi(x,196*u,60*u,28*u,-1);gspi(x,60*u,196*u,28*u,-1);
+x.beginPath();x.moveTo(112*u,34*u);x.bezierCurveTo(140*u,26*u,160*u,36*u,182*u,34*u);x.moveTo(34*u,112*u);x.bezierCurveTo(26*u,140*u,36*u,160*u,34*u,182*u);x.stroke();
+gleaf(x,150*u,96*u,-.35,56*u,12*u);gleaf(x,96*u,150*u,Math.PI/2+.35,56*u,12*u);gleaf(x,128*u,128*u,Math.PI/4,60*u,13*u);
+gdia(x,250*u,44*u,12*u);x.save();x.translate(44*u,250*u);x.rotate(Math.PI/2);gdia(x,0,0,12*u);x.restore();
+x.beginPath();x.arc(30*u,30*u,7*u,0,7);x.fill()}
+function gframe(x,w,h,u,C){x.save();x.strokeStyle=C;x.fillStyle=C;x.lineCap='round';x.lineJoin='round';
+x.lineWidth=3*u;x.strokeRect(38*u,38*u,w-76*u,h-76*u);x.lineWidth=1.4*u;x.strokeRect(50*u,50*u,w-100*u,h-100*u);
+[[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([cx,cy,sx,sy])=>{x.save();x.translate(cx,cy);x.scale(sx,sy);gcorner(x,u);x.restore()});
+x.lineWidth=3*u;gdia(x,w/2,44*u,15*u);gdia(x,w/2,h-44*u,15*u);gspi(x,w/2-48*u,44*u,15*u,1);gspi(x,w/2+48*u,44*u,15*u,-1);gspi(x,w/2-48*u,h-44*u,15*u,1);gspi(x,w/2+48*u,h-44*u,15*u,-1);
+[44*u,w-44*u].forEach(px=>{x.save();x.translate(px,h/2);x.rotate(Math.PI/2);gdia(x,0,0,15*u);x.restore()});x.restore()}
+function gquill(x,cx,cy,s,C){x.save();x.translate(cx,cy);x.scale(s,s);x.fillStyle=C;x.beginPath();x.moveTo(-.3,.55);x.lineTo(.3,.55);x.lineTo(.34,.22);x.lineTo(-.34,.22);x.closePath();x.fill();x.fillRect(-.16,.1,.32,.14);
+x.beginPath();x.moveTo(0,.12);x.bezierCurveTo(.2,-.2,.55,-.55,.95,-.8);x.bezierCurveTo(.82,-.35,.45,.02,0,.12);x.fill();x.restore()}
+function gsocial(x,cx,cy,r,u,i,C){x.save();x.strokeStyle=C;x.fillStyle=C;x.lineWidth=3*u;x.lineCap='round';x.lineJoin='round';x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();const q=r/34;x.translate(cx,cy);x.lineWidth=3*u;
+if(i===0){x.beginPath();if(x.roundRect)x.roundRect(-13*q,-13*q,26*q,22*q,6*q);else x.rect(-13*q,-13*q,26*q,22*q);x.stroke();x.beginPath();x.moveTo(-5*q,9*q);x.lineTo(-9*q,16*q);x.lineTo(2*q,9*q);x.stroke()}
+else if(i===1){x.font='700 '+44*q+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('f',2*q,2*q)}
+else if(i===2){x.beginPath();if(x.roundRect)x.roundRect(-14*q,-14*q,28*q,28*q,8*q);else x.rect(-14*q,-14*q,28*q,28*q);x.stroke();x.beginPath();x.arc(0,0,6.5*q,0,7);x.stroke();x.beginPath();x.arc(8.5*q,-8.5*q,2*q,0,7);x.fill()}
+else if(i===3){x.beginPath();x.arc(0,0,14*q,0,7);x.stroke();x.beginPath();x.moveTo(-10*q,10*q);x.lineTo(-15*q,17*q);x.lineTo(-5*q,14*q);x.stroke();x.lineWidth=4.5*u;x.beginPath();x.arc(0,0,6*q,.5,2.2);x.stroke()}
+else{x.beginPath();x.moveTo(-16*q,-1*q);x.lineTo(16*q,-14*q);x.lineTo(8*q,14*q);x.lineTo(-1*q,5*q);x.lineTo(-6*q,12*q);x.lineTo(-7*q,3*q);x.lineTo(16*q,-14*q);x.stroke()}
+x.restore()}
+function gfooter(x,w,h,u,k,C,yN,yD,yT){const nm=$('au').value.trim(),tl=(E.tg||'').trim();x.save();x.textBaseline='middle';
+if(nm||logo){const fN=58*u*k,lh=100*u*k*E.lz/100,ws=nm?nm.split(/\s+/):[],gp=fN*.06;x.font='600 '+fN+'px Georgia,"Times New Roman",serif';
+const wd=ws.map(t=>x.measureText(t).width),tw=wd.reduce((a,b)=>a+b,0)+gp*Math.max(0,ws.length-1),lw=logo?Math.min(lh*logo.width/logo.height,180*u):70*u*k,gap=(nm?18*u:0),tot=lw+gap+tw;let px=(w-tot)/2;
+if(logo){x.save();x.globalAlpha*=E.lo;x.drawImage(logo,px,yN-lh/2,lw,lh);x.restore()}else gquill(x,px+lw/2,yN,lh*.45,C);
+px+=lw+gap;x.textAlign='left';ws.forEach((t,i)=>{x.fillStyle=(ws.length>=3&&i===1)?C:'#f3ead2';x.fillText(t,px,yN);px+=wd[i]+gp})}
+x.strokeStyle=C;x.fillStyle=C;x.lineWidth=1.4*u;x.beginPath();x.moveTo(w/2-300*u*k,yD);x.lineTo(w/2+300*u*k,yD);x.stroke();gdia(x,w/2,yD,9*u);
+if(tl){x.font='500 '+30*u*k+'px Hind,sans-serif';x.textAlign='center';const tw=x.measureText(tl).width;x.fillStyle='#e9d9ad';x.fillText(tl,w/2,yT);x.beginPath();x.moveTo(w/2-tw/2-20*u,yT);x.lineTo(w/2-tw/2-170*u*k,yT);x.moveTo(w/2+tw/2+20*u,yT);x.lineTo(w/2+tw/2+170*u*k,yT);x.stroke()}
+if(E.so){const sp=(w-300*u)/5,cy=yT+112*u*k,r=34*u*k,nms=['ShareChat','Facebook','Instagram','WhatsApp','Telegram'];x.font='500 '+22*u*k+'px Hind,sans-serif';x.textAlign='center';
+nms.forEach((n,i)=>{const cx=w/2+(i-2)*sp;gsocial(x,cx,cy,r,u,i,C);x.fillStyle='#e9d9ad';x.fillText(n,cx,cy+r+22*u*k);if(i<4){x.strokeStyle=C;x.globalAlpha*=.6;x.lineWidth=1.4*u;x.beginPath();x.moveTo(cx+sp/2,cy-r);x.lineTo(cx+sp/2,cy+r+26*u*k);x.stroke();x.globalAlpha/=.6}})}
+x.restore()}
+function gold(x,w,h,p){const u=w/1080,tall=h>w,C=E.bc||'#d9a93a',k=tall?1:.78;
+if(E.bm!=='theme')cFill(x,w,h);
+else{x.fillStyle='#000';x.fillRect(0,0,w,h);if(bg){const s=Math.max(w/bg.width,h/bg.height),bw=bg.width*s,bh=bg.height*s;x.drawImage(bg,(w-bw)/2,(h-bh)/2,bw,bh)}else bgDraw(x,w,h,bgi);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,w,h)}
+gframe(x,w,h,u,C);
+const yT=h-(E.so?300:130)*u*k,yN=yT-96*u*k,yD=yT-48*u*k,top=140*u,bot=yN-80*u*k,es=(tall?116:72)*u,eT=E.et?es*1.35:0,eB=E.eb?es*1.35:0,mw=w-230*u,q=$('q').value||' ';
+let fs=(tall?108:92)*u,L;const mh=bot-top-eT-eB;
+for(;fs>34*u;fs-=3*u){x.font=QF(fs);L=wrap(x,q,mw);if(L.length*fs*1.45<=mh)break}
+fs*=FM();x.font=QF(fs);L=wrap(x,q,mw);
+const lh=fs*1.45*E.ls,N=L.reduce((a,l)=>a+l.length,0),sp=x.measureText(' ').width,tH=L.length*lh,y0=top+(bot-top-(eT+tH+eB))/2+E.oy*h;
+x.textBaseline='middle';x.fillStyle='#fff';x.font=es+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.globalAlpha=cl(p/.1);
+if(E.et)x.fillText(E.et,w/2,y0+eT/2);if(E.eb)x.fillText(E.eb,w/2,y0+eT+tH+eB/2);x.globalAlpha=1;
+x.font=QF(fs);x.textAlign='left';let y=y0+eT+lh/2,i=0;
+for(const l of L){const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,110*u)+E.ox*w;
+l.forEach((t,j)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a*E.ta;x.fillStyle=E.tc||(cL?cT:'#fff6dc');ftx(x,t,px,y+(1-a)*16*u,u);x.globalAlpha=1;px+=ws[j]+sp;i++});y+=lh}
+x.globalAlpha=cl((p-.82)/.1);gfooter(x,w,h,u,k,C,yN,yD,yT);x.globalAlpha=1}
+const ffc=$('ffc');
+FO.forEach((f,i)=>{const b=document.createElement('button');b.className='chip';b.textContent='सुविचार';b.title=f[2];b.style.fontFamily='"'+f[0]+'",sans-serif';b.style.fontWeight=f[1];b.onclick=()=>{fi=i;$('ff').value=i;ffUI();dm()};ffc.appendChild(b)});
+function ffUI(){[...ffc.children].forEach((c,i)=>c.classList.toggle('on',i===fi))}
+[['क्रीम','#fff6dc'],['सफ़ेद','#ffffff'],['सुनहरा','#ffd54f'],['केसरिया','#ffb300'],['काला','#111111'],['लाल','#ff5252']].forEach(([n,c])=>{const b=document.createElement('button');b.className='chip sw';b.title=n;b.style.background=c;b.onclick=()=>{E.tc=c;syncUI();dm()};$('tsw').appendChild(b)});
+$('lgx').onclick=()=>{logo=null;logoSrc='';makePhoto()};
+function styUI(){$('bhx').style.display=sty==='bhakti'?'':'none';$('bdx').style.display=sty==='gold'?'none':''}
+const _tg=tg;tg=function(){_tg();styUI()};
+const _su2=syncUI;syncUI=function(){_su2();ffUI();styUI()};
+$('ff').value=fi;sync();styUI();ffUI();syncUI();
 go('home');
 
 commit();
