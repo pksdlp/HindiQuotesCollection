@@ -132,13 +132,69 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 #off{flex:none;background:#92400e;color:#fff;text-align:center;font-size:12px;line-height:1.3;padding:3px 8px;pointer-events:none}#off[hidden]{display:none}
 body.kb #pnl{height:auto;flex:1 1 auto;min-height:96px}body.kb #stage{flex:0 0 24%}
 .sel{outline:4px solid var(--acc);outline-offset:-4px}
+
+/* ===== प्रीमियम प्रोफ़ेशनल डिज़ाइन ===== */
+:root{--acc:#4338ca;--accs:#eef0ff;--onacc:#fff;--ink:#111827;--mut:#4b5563;--line:#dfe3ec;--in:#f4f6fb;--panel:#f4f6fb;--card:#fff;--r:14px;--sh:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.06)}
+body{background:linear-gradient(180deg,#f8f9fd 0%,#eceff7 100%);color:var(--ink)}
+#top{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(15,23,42,.03)}
+body::before{background:#fff}
+.ttl{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700;font-size:16px;letter-spacing:.2px}
+.ttl::before{content:"✒";flex:none;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.ib{border-radius:12px;font-size:20px;color:#1f2937}.ib:active,.ib:hover{background:var(--accs)}
+#stage{background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#e9edf6 70%);padding:8px}
+#cv{border-radius:6px;box-shadow:0 10px 30px rgba(30,41,90,.22),0 2px 6px rgba(15,23,42,.12)}
+#pnl{height:clamp(190px,33dvh,330px);background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -6px 20px rgba(15,23,42,.08);padding:0 10px 40px;scroll-padding-top:56px}
+.ph{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;margin:0 -10px 6px;padding:8px 12px;background:rgba(244,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+.ph .pc{flex:none;min-width:34px;text-align:center;font-weight:700;font-size:12px;color:var(--acc);background:var(--accs);border-radius:8px;padding:4px 6px}
+.ph div{flex:1;min-width:0}.ph b{display:block;font-size:12px;letter-spacing:.8px;color:var(--ink)}.ph small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .chip{min-height:36px;min-width:0;padding:4px 10px;font-size:12px}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:8px 0;box-shadow:var(--sh);overflow:hidden}
+details.grp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:6px 12px;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"▾";color:var(--mut);transition:transform .15s}
+details.grp:not([open])>summary::after{transform:rotate(-90deg)}
+details.grp[open]>summary{border-bottom:1px solid var(--line);background:#fafbfe}
+.gb2{padding:8px 12px 10px}.gb2 .row{flex-wrap:wrap;overflow:visible}
+.gb2>.hint:last-child{margin-bottom:0}
+label{color:var(--ink);font-weight:600}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-weight:600;transition:background .12s,border-color .12s}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(67,56,202,.3)}
+.go{background:var(--acc);border-radius:12px;box-shadow:0 2px 8px rgba(67,56,202,.28)}
+textarea,input[type=text],select{background:#fff;border:1.5px solid var(--line);border-radius:12px}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(67,56,202,.16)}
+input[type=range]{accent-color:var(--acc)}
+.sw.on,.pal .sw.on{box-shadow:0 0 0 3px var(--acc)}
+.hint,.mt{color:var(--mut)}
+#tabs{gap:4px;padding:6px 8px;background:#fff;border-top:1px solid var(--line)}
+.tb{border-radius:12px;min-height:50px;padding:4px 2px;color:var(--mut);font-weight:600;transition:background .12s}
+.tb.on{background:var(--accs);color:var(--acc);box-shadow:none}
+.tb b{font-size:18px}
+#ab{gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+#ab button{height:46px;border-radius:12px;border:1.5px solid var(--acc);color:var(--acc);background:#fff;font-size:13px;font-weight:700;padding:0 4px}
+#ab .abp{background:var(--acc);color:#fff;flex:1.2}
+#ab #avd{background:#fff;color:var(--acc);flex:1.2}
+#hv{background:linear-gradient(180deg,#f8f9fd,#eceff7)}
+#nv{background:#fff}#nv button{color:var(--mut)}#nv button.on{color:var(--acc)}
+.hc{border-radius:16px;box-shadow:var(--sh)}.hc.tq{border-color:var(--acc);background:linear-gradient(160deg,#eef0ff,#fff)}
+.ra .gb,.gb{background:var(--acc);border-color:var(--acc)}.ra .gl{color:var(--acc);border-color:var(--acc)}
+#shc{border-radius:20px 20px 0 0}
+.cmb button,.gpv{border-radius:12px}
+@media(min-width:900px){
+body{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto minmax(0,1fr) auto}
+#top{grid-column:1/-1;grid-row:1}#off{grid-column:1/-1;grid-row:2}
+#stage{grid-column:1;grid-row:3/6}#tabs{grid-column:2;grid-row:3;border-top:0}
+#pnl{grid-column:2;grid-row:4;height:auto;min-height:0;border-radius:0;border-left:1px solid var(--line);box-shadow:none}
+#ab{grid-column:2;grid-row:5}
+}
+@media(max-width:359px){.tb{font-size:10px}.ttl{font-size:14px}.ttl::before{display:none}#ab button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
-<div id="top"><button class="ib" id="thome" title="वापस">←</button><b class="ttl">नया सुविचार</b><button class="ib" id="tu" title="Undo">↶</button><button class="ib" id="tr" title="Redo">↷</button><button class="ib" id="tpv" title="Preview">👁</button><button class="ib" id="tmore" title="और">⋮</button></div>
+<div id="top"><button class="ib" id="thome" title="वापस">←</button><b class="ttl">नया सुविचार</b><button class="ib" id="tu" title="Undo">↶</button><button class="ib" id="tr" title="Redo">↷</button><button class="ib" id="trs" title="रीसेट" aria-label="रीसेट">⟲</button><button class="ib" id="tpv" title="Preview">👁</button><button class="ib" id="tmore" title="और">⋮</button></div>
 <div id="stage"><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas><div id="grid"></div></div></div>
 <div id="toast"></div>
 <div id="legacy" hidden>
@@ -227,11 +283,11 @@ body.kb #pnl{height:auto;flex:1 1 auto;min-height:96px}body.kb #stage{flex:0 0 2
 <div id="tabs">
 <button class="tb on" data-p="1"><b>Aa</b>टेक्स्ट</button>
 <button class="tb" data-p="2"><b>🎨</b>बैकग्राउंड</button>
-<button class="tb" data-p="0"><b>✨</b>स्टाइल</button>
-<button class="tb" data-p="3"><b>🏷️</b>लोगो</button>
+<button class="tb" data-p="0"><b>✨</b>डिज़ाइन</button>
+<button class="tb" data-p="3"><b>🏷️</b>ब्रांड</button>
 <button class="tb" data-p="4"><b>🎬</b>वीडियो</button>
 </div>
-<div id="ab"><button id="apv">👁 Preview</button><button class="abp" id="asv">💾 सेव करें</button><button class="abp" id="ash">📤 शेयर करें</button></div>
+<div id="ab"><button id="apv">👁 Preview</button><button class="abp" id="asv" title="सेव / डाउनलोड" aria-label="सेव / डाउनलोड">💾 सेव/डाउनलोड</button><button class="abp" id="ash">📤 शेयर करें</button><button id="avd" title="वीडियो बनाएँ" aria-label="वीडियो बनाएँ">🎬 वीडियो</button></div>
 <div id="hv"><div id="hb"></div><div id="nv"><button data-v="home"><b>🏠</b>होम</button><button data-v="lib"><b>📖</b>सुविचार</button><button data-v="edit"><b>➕</b>बनाएं</button><button data-v="fav"><b>❤️</b>पसंदीदा</button><button data-v="gal"><b>🗂️</b>गैलरी</button></div></div>
 <div id="sh"><div id="shc"></div></div>
 <script>
@@ -779,6 +835,26 @@ if(!LS('sv_guide',0))setTimeout(guide,800);
 go('edit');
 
 commit();
+</script>
+<script>
+(function(){
+const PH={p1:['P1','TEXT & TYPOGRAPHY','टेक्स्ट, फ़ॉन्ट, रंग और इफ़ेक्ट'],p2:['P2','BACKGROUND & THEMES','Solid, Gradient, थीम, AI और फ़ोटो'],p0:['P0','DESIGN & FRAME','स्टाइल, फ़्रेम, बॉर्डर और आकार'],p3:['P3','LOGO & BRANDING','नाम, टैगलाइन, लोगो और आइकन'],p4:['P4','VIDEO & EXPORT','अवधि, ऑडियो, फ़ॉर्मेट और वीडियो']};
+const COLL=/ऊपर-नीचे|पारदर्शिता|दूरी|इफ़ेक्ट|इमोजी|चिह्न|चमक|ब्लर|आकार-रूप|नाम\/लोगो की जगह|क्वालिटी|फ़ॉर्मेट|रिज़ॉल्यूशन|हाल में|तैयार ग्रेडिएंट|मेल|केंद्र की जगह|रंगों की संख्या/;
+const mkg=(t,o)=>{const d=document.createElement('details');d.className='grp';d.open=o;const s=document.createElement('summary');s.textContent=t;const b=document.createElement('div');b.className='gb2';d.append(s,b);return d};
+function group(c){let cur=null;const last=[...c.children].pop();
+[...c.childNodes].forEach(n=>{if(n.nodeType===3&&!n.textContent.trim())return;
+if(n.nodeType===1&&n.tagName==='LABEL'&&!n.classList.contains('chip')){const t=n.textContent.trim(),f=n.getAttribute('for'),el=f&&document.getElementById(f);if(el)el.setAttribute('aria-label',t);cur=mkg(t,!COLL.test(t));c.replaceChild(cur,n);return}
+if(n.nodeType===1&&(n.classList.contains('bs'))){cur=null;group(n);return}
+if(n.nodeType===1&&(n.id==='bgt'||n.id==='bgf'||n.id==='st'||n.id==='vid'||n.id==='bp'||n.id==='vn'||n.tagName==='VIDEO'||n.querySelector('#bv')||(n===last&&n.classList.contains('hint')))){cur=null;return}
+if(cur)cur.lastChild.append(n)})}
+Object.keys(PH).forEach(id=>{const p=document.getElementById(id),[c,t,sub]=PH[id];group(p);
+const h=document.createElement('div');h.className='ph';const a=document.createElement('span');a.className='pc';a.textContent=c;const m=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=t;sm.textContent=sub;m.append(b,sm);
+const bt=document.createElement('button');bt.type='button';bt.className='chip';bt.textContent='सब खोलें';
+bt.onclick=()=>{const ds=[...p.querySelectorAll('details.grp')],o=ds.some(d=>!d.open);ds.forEach(d=>d.open=o);bt.textContent=o?'सब बंद करें':'सब खोलें'};
+h.append(a,m,bt);p.prepend(h)});
+document.getElementById('trs').onclick=doReset;
+document.getElementById('avd').onclick=()=>{document.querySelector('.tb[data-p="4"]').click();setTimeout(()=>{const v=document.getElementById('bv');v&&v.scrollIntoView({block:'center'})},80)};
+setTimeout(()=>{typeof fit==='function'&&fit()},100)})();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").then(function(r){r.onupdatefound=function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller&&typeof toast==="function")toast("नया वर्ज़न तैयार है। ऐप दोबारा खोलें।")})}}).catch(function(){})})}</script>
 </body>
