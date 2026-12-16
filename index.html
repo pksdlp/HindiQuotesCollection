@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>सुविचार लैब</title>
 <meta name="claude:search" content="सुविचार लैब: हिंदी सुविचार की फ़ोटो और वीडियो बनाने का एडिटर। ऊपर टूलबार, बीच में कैनवास और नीचे थीम, टेक्स्ट, बैकग्राउंड, लोगो और वीडियो के टैब, PixelLab जैसा इंटरफ़ेस। Quote maker, status editor.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&family=Mukta:wght@800&family=Yatra+One&family=Rozha+One&family=Kalam:wght@700&family=Baloo+2:wght@700&family=Khand:wght@700&family=Eczar:wght@700&family=Amita:wght@700&family=Tiro+Devanagari+Hindi&family=Baloo+Bhai+2:wght@700&family=Yantramanav:wght@700&family=Palanquin+Dark:wght@600&family=Poppins:wght@600&family=Sarala:wght@700&family=Gotu&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&family=Gotu&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 :root{--top:#141414;--stage:#1b1b1b;--panel:#232323;--ink:#f1ece0;--line:#454033;--acc:#e0b64a;--onacc:#1a1a1a;--in:#2c2c2c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -126,6 +126,12 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 .stp{display:flex;align-items:center;gap:10px;padding:2px 0 6px}
 .stp .chip{width:58px;padding:4px 0;text-align:center;font-size:26px;font-weight:600;line-height:1.2}
 .stp b{min-width:64px;text-align:center;font-size:17px}
+.chip,.ib,.go,.tb,.qi,#qc button,.ra button,.sb,#ab button,#nv button{min-height:44px;min-width:44px}
+.pal .sw{width:44px;height:44px}
+:focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
+#off{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);background:#92400e;color:#fff;text-align:center;font-size:13px;padding:4px 8px;z-index:60}
+body.kb #pnl{height:auto;flex:1 1 auto;min-height:96px}body.kb #stage{flex:0 0 24%}
+.sel{outline:4px solid var(--acc);outline-offset:-4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -134,9 +140,9 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 <body>
 <div id="top"><button class="ib" id="thome" title="वापस">←</button><b class="ttl">नया सुविचार</b><button class="ib" id="tu" title="Undo">↶</button><button class="ib" id="tr" title="Redo">↷</button><button class="ib" id="tpv" title="Preview">👁</button><button class="ib" id="tmore" title="और">⋮</button></div>
 <div id="stage"><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas><div id="grid"></div></div></div>
-<div id="qc"><button id="qsz"><b>📐</b>आकार</button><button id="qph"><b>🖼️</b>फ़ोटो बदलें</button><button id="qtx"><b>✏️</b>टेक्स्ट</button><button id="qu"><b>↶</b>Undo</button><button id="qr"><b>↷</b>Redo</button></div>
 <div id="toast"></div>
 <div id="legacy" hidden>
+<button id="qsz"></button><button id="qph"></button><button id="qtx"></button><button id="qu"></button><button id="qr"></button>
 <button id="tz"></button><button id="tgrid"></button><select id="ff"></select>
 <button id="tnew"></button><button id="tcp"></button><button id="trp"></button><div id="tpr"></div>
 <div class="row"><button class="chip" data-k="al" data-v="l"></button><button class="chip" data-k="al" data-v="c"></button><button class="chip" data-k="al" data-v="r"></button></div>
@@ -164,7 +170,7 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 <div class="hint">टेक्स्ट को फ़ोटो पर उँगली से खिसकाकर सही जगह रखें।</div>
 </div>
 <div class="pn" id="p2">
-<div class="row" id="bgt"><button class="chip" data-bs="solid">🎨 Solid Color</button><button class="chip" data-bs="grad">🌈 Gradient</button><button class="chip" data-bs="theme">🖼️ थीम (28)</button><button class="chip" data-bs="ai">✨ AI</button><button class="chip" data-bs="up">📁 फ़ोटो अपलोड</button></div>
+<div class="row" id="bgt"><button class="chip" data-bs="solid">🎨 Solid Color</button><button class="chip" data-bs="grad">🌈 Gradient</button><button class="chip" data-bs="theme">🖼️ थीम (28)</button><button class="chip" data-bs="ai">✨ AI</button><button class="chip" data-bs="up">📷 फ़ोटो बदलें</button></div>
 <div class="bs" id="bs-solid">
 <label>रंग चुनें</label><div class="pal" id="pal"></div>
 <label>अपनी पसंद का रंग (Custom)</label><div class="hx"><input type="color" id="scp" value="#1b2a6b" aria-label="रंग चुनें"><input type="text" id="shx" maxlength="7" placeholder="#RRGGBB" value="#1B2A6B" aria-label="HEX कोड"><button class="go" id="shg">लगाएँ</button></div>
@@ -182,7 +188,7 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 <div class="bs" id="bs-theme"><div class="row" id="bgc"></div><div id="bgg"></div></div>
 <div class="bs" id="bs-ai"><div class="row"><button class="go" id="bai">✨ AI से बैकग्राउंड</button></div><div id="bst" style="font-weight:600"></div>
 <textarea id="pr" readonly hidden style="min-height:80px;font-size:13px"></textarea></div>
-<div class="bs" id="bs-up"><div class="row"><label class="chip" for="bgf">📁 फ़ोटो अपलोड</label></div><div class="hint">अपनी फ़ोटो चुनते ही वह बैकग्राउंड बन जाती है। Solid या Gradient पर वापस जाने के लिए ऊपर का टैब दबाएँ।</div></div>
+<div class="bs" id="bs-up"><div class="row"><label class="chip" for="bgf">📷 गैलरी से फ़ोटो चुनें</label></div><div class="hint">अपनी फ़ोटो चुनते ही वह बैकग्राउंड बन जाती है। Solid या Gradient पर वापस जाने के लिए ऊपर का टैब दबाएँ।</div></div>
 <input type="file" id="bgf" accept="image/*" hidden>
 <label>टेक्स्ट और बैकग्राउंड का मेल</label>
 <div class="cr" id="cr"></div><div class="row" id="tcs"></div>
@@ -208,6 +214,9 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 <label>वीडियो की अवधि</label><div class="row"><button class="chip" data-k="vd" data-v="0">अपने-आप</button><button class="chip" data-k="vd" data-v="10">10 सेकंड</button><button class="chip" data-k="vd" data-v="15">15 सेकंड</button><button class="chip" data-k="vd" data-v="30">30 सेकंड</button><button class="chip" data-k="vd" data-v="60">60 सेकंड</button></div>
 <div class="row"><label class="chip" for="vf">🎤 आवाज़ अपलोड</label><input type="file" id="vf" accept="audio/*" hidden><label class="chip"><input type="checkbox" id="mu" checked> म्यूज़िक</label><label class="chip"><input type="checkbox" data-k="vz"> स्लो ज़ूम</label></div>
 <div id="vn" style="font-size:13px"></div>
+<label>फ़ॉर्मेट</label><div class="row"><button class="chip" data-k="vf" data-v="auto">ऑटो (MP4 पहले)</button><button class="chip" data-k="vf" data-v="mp4">MP4</button><button class="chip" data-k="vf" data-v="webm">WebM</button></div>
+<label>रिज़ॉल्यूशन</label><div class="row"><button class="chip" data-k="vr" data-v="720">720p</button><button class="chip" data-k="vr" data-v="1080">1080p (तेज़ फ़ोन पर)</button></div>
+<label>क्वालिटी / बिटरेट</label><div class="row"><button class="chip" data-k="vq" data-v="l">कम (छोटी फ़ाइल)</button><button class="chip" data-k="vq" data-v="m">मध्यम</button><button class="chip" data-k="vq" data-v="h">उच्च</button></div><div class="hint" id="vsup"></div>
 <div class="row"><button class="go" id="bv">🎬 वीडियो बनाओ</button></div>
 <div id="st" style="font-weight:600"></div>
 <div class="hint">टेक्स्ट एनिमेशन (शब्द एक-एक करके उभरते हैं) हमेशा चालू रहता है। वीडियो बनने के बाद नीचे "सेव करें / शेयर करें" से डाउनलोड या शेयर करें।</div>
@@ -232,7 +241,7 @@ const T=[
 {n:'केसरिया',bg:['#ffd89b','#f6a04d'],tx:'#4a1000',ac:'#8a0f0f',band:'#a33a00',bt:'#fff0cf',au:'#6b0a0a'},
 {n:'रात्रि',bg:['#2a0a0a','#5b0f0f'],tx:'#fff1cf',ac:'#f0c050',band:'#1a0505',bt:'#f0c050',au:'#f0c050'},
 {n:'हरा',bg:['#f1f8e6','#cfe8b0'],tx:'#1c4a12',ac:'#c99a2e',band:'#1f5a14',bt:'#fff3c8',au:'#1c4a12'}];
-const DE={tc:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',vd:0,vz:1,bm:'solid',sc:'#000000',gk:'linear',ga:160,gp:'c',gn:3,g1:'#ff9a3c',g2:'#c2185b',g3:'#2a0a45',bc:'',et:'',eb:'',tg:'सच्चे विचार, बेहतर जीवन!',so:1},E={...DE};
+const DE={tc:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',vd:0,vz:1,bm:'solid',sc:'#000000',gk:'linear',ga:160,gp:'c',gn:3,g1:'#ff9a3c',g2:'#c2185b',g3:'#2a0a45',bc:'',et:'',eb:'',tg:'सच्चे विचार, बेहतर जीवन!',so:1,vr:720,vq:'m',vf:'auto'},E={...DE};
 let theme=0,size='sq',photo=null,bgSrc='',logoSrc='',ready=false,video=null,vext='webm',voice=null,AC=null;
 T.forEach((t,i)=>{const b=document.createElement('button');b.className='chip sw'+(i?'':' on');b.title=t.n;b.style.background=t.bg[1];b.onclick=()=>{theme=i;[...$('th').children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};$('th').appendChild(b)});
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{size=b.dataset.s;document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c===b))});
@@ -296,7 +305,9 @@ const FO=[['Hind','700','हिंद (बोल्ड)'],['Mukta','800','मु
 let logo=null,lshape='round',bgi=0,fi=FO.findIndex(f=>f[0]==='Gotu'),tm;
 const QF=s=>FO[fi][1]+' '+s+'px \''+FO[fi][0]+'\',sans-serif';
 const FM=()=>$('fs').value/100;
-const loadF=()=>document.fonts.load(QF(40),'सुविचार').catch(()=>{});
+const FLD=new Set(['Hind','Gotu','Tiro Devanagari Hindi']);
+function fontLink(f){if(FLD.has(f[0]))return;FLD.add(f[0]);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[0].replace(/ /g,'+')+':wght@'+f[1]+'&display=swap';document.head.appendChild(l)}
+const loadF=()=>{fontLink(FO[fi]);return document.fonts.load(QF(40),'सुविचार').catch(()=>{})};
 const dm=()=>{clearTimeout(tm);tm=setTimeout(makePhoto,150)};
 FO.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f[2];$('ff').appendChild(o)});
 $('ff').onchange=()=>{fi=+$('ff').value;dm()};$('fs').oninput=dm;
@@ -385,7 +396,8 @@ sh.onclick=e=>{if(e.target===sh)sh.classList.remove('on')};
 const menu=(title,items)=>{const d=document.createElement('div');if(title){const l=document.createElement('label');l.textContent=title;d.appendChild(l)}items.forEach(([t,f])=>{if(!f){const l=document.createElement('label');l.textContent=t;d.appendChild(l);return}const b=document.createElement('button');b.className='qi';b.textContent=t;b.onclick=()=>{sh.classList.remove('on');f()};d.appendChild(b)});openSh(d)};
 const QS=['कर्म करो, फल की चिंता मत करो।','जो बीत गया उसे भूल जाओ, आगे की सोचो।','मेहनत इतनी ख़ामोशी से करो कि सफलता शोर मचा दे।','सोच बदलो, ज़िंदगी बदल जाएगी।','हार मत मानो, क्योंकि हर रात के बाद सुबह होती है।','समय सबसे बड़ा गुरु है, जो सबको सिखा देता है।','जैसा सोचोगे, वैसा बनोगे।','भगवान के घर देर है, अंधेर नहीं।','सच्ची सफलता वही है जो दूसरों के काम आए।','गिरकर उठना ही असली जीत है।'];
 let ALLQ=QS.map(q=>({c:'प्रेरणा',q})),CATS=['प्रेरणा'];
-fetch('quotes.json').then(r=>r.json()).then(j=>{if(j&&j.quotes&&j.quotes.length){ALLQ=j.quotes;CATS=j.categories||[...new Set(j.quotes.map(x=>x.c))];if($('hv').classList.contains('on'))render()}}).catch(()=>{});
+var QERR='';function loadQuotes(){const ok=j=>{if(j&&j.quotes&&j.quotes.length){ALLQ=j.quotes;CATS=j.categories||[...new Set(j.quotes.map(x=>x.c))];try{localStorage.setItem('sv_quotes',JSON.stringify(j))}catch(e){}QERR='';if($('hv').classList.contains('on'))render();return true}return false};
+return fetch('quotes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!ok(j))throw 0}).catch(()=>{let c=null;try{c=JSON.parse(localStorage.getItem('sv_quotes'))}catch(e){}if(c&&ok(c))return;QERR=navigator.onLine?'सुविचार लाइब्रेरी लोड नहीं हो पाई।':'सुविचार लाइब्रेरी लोड नहीं हो पाई। इंटरनेट बंद है, ऑफ़लाइन में सिर्फ़ स्थानीय सुविचार उपलब्ध हैं।';if($('hv').classList.contains('on'))render()})}loadQuotes();
 function pick(){const d=document.createElement('div');let cat='सभी',term='';
 const l=document.createElement('label');l.textContent='सुविचार चुनें';d.appendChild(l);
 const inp=document.createElement('input');inp.type='text';inp.placeholder='🔍 खोजें...';d.appendChild(inp);
@@ -431,12 +443,12 @@ $('tr').onclick=()=>{if(hi<hist.length-1)restore(hist[++hi])};
 function shrink(src,max,type,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL(type,q))}catch(_){res(src)}};im.onerror=()=>res(src);im.src=src})}
 /* ---- पिछली सेटिंग याद रखना ---- */
 const SK='suvichar_state_v1';
-function persist(){if(!ready)return;const d={E,q:$('q').value,au:$('au').value,hd:$('hd').value,theme,size,sty,bgi,fs:$('fs').value,fi,lshape,mu:$('mu').checked,mode:document.documentElement.dataset.theme||'',bg:bg?bgSrc:'',logo:logo?logoSrc:''};
+function persist(){if(!ready)return;const d={v:2,E,q:$('q').value,au:$('au').value,hd:$('hd').value,theme,size,sty,bgi,fs:$('fs').value,fi,lshape,mu:$('mu').checked,mode:document.documentElement.dataset.theme||'',bg:bg?bgSrc:'',logo:logo?logoSrc:''};
 try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){try{d.bg='';d.logo='';localStorage.setItem(SK,JSON.stringify(d))}catch(_){}}}
 $('mu').addEventListener('change',persist);
 (async function loadState(){let d=null;try{d=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
 if(!d){ready=true;return}
-d={au:d.au,logo:d.logo,mu:d.mu,mode:d.mode,E:(d.E&&d.E.tg!=null)?{tg:d.E.tg}:{}};
+d=migrate(d);if(!d){ready=true;return}
 const S=(id,v)=>{if(v!=null)$(id).value=v};S('q',d.q);S('au',d.au);S('hd',d.hd);S('fs',d.fs);
 if(T[d.theme])theme=d.theme;if(d.size)size=d.size;if(d.sty)sty=d.sty;bgi=BG[d.bgi]?d.bgi:0;fi=FO[d.fi]?d.fi:fi;$('ff').value=fi;if(d.lshape)lshape=d.lshape;$('mu').checked=d.mu!==false;
 if(d.mode)document.documentElement.dataset.theme=d.mode;
@@ -642,11 +654,133 @@ $('lzm').onclick=()=>stepLz(-10);$('lzp').onclick=()=>stepLz(10);
 $('gam').onclick=()=>gset(()=>E.ga=(E.ga+345)%360);$('gap').onclick=()=>gset(()=>E.ga=(E.ga+15)%360);
 const _su2=syncUI;syncUI=function(){_su2();ffUI();styUI();$('fsv').textContent=$('fs').value+'%';$('lzv').textContent=Math.round(E.lz)+'%'};
 $('ff').value=fi;sync();styUI();ffUI();syncUI();
+
+/* ===== v2 सुधार ===== */
+const AI_ENDPOINT='',MP4_ENDPOINT='';/* सर्वर-प्रॉक्सी URL यहाँ; API Key कभी इस फ़ाइल में न रखें */
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function migrate(d){if(!d||typeof d!=='object')return null;const n=(v,a,b,f)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):f},s=(v,m)=>typeof v==='string'?v.slice(0,m):null,en=(v,a,f)=>a.includes(v)?v:f,c=(v,f)=>normHex(v)||f,im=v=>typeof v==='string'&&/^data:image\//.test(v)?v:'';
+const e=d.E&&typeof d.E==='object'?d.E:{};
+return{v:2,q:s(d.q,800),au:s(d.au,80),hd:s(d.hd,80),theme:T[d.theme]?+d.theme:0,size:en(d.size,['sq','st'],'sq'),sty:en(d.sty,['gold','cine','bhakti'],'gold'),bgi:BG[d.bgi]?+d.bgi:0,fs:String(n(d.fs,60,160,100)),fi:FO[d.fi]?+d.fi:-1,lshape:en(d.lshape,['round','square','png'],'round'),mu:d.mu!==false,mode:'',bg:im(d.bg),logo:im(d.logo),
+E:{tc:c(e.tc,''),bc:c(e.bc,''),sc:c(e.sc,DE.sc),g1:c(e.g1,DE.g1),g2:c(e.g2,DE.g2),g3:c(e.g3,DE.g3),al:en(e.al,['l','c','r'],'c'),tp:en(e.tp,['auto','top','mid','bot'],'auto'),ta:n(e.ta,.2,1,1),ls:n(e.ls,.8,1.6,1),sh:+!!e.sh,ol:+!!e.ol,ox:n(e.ox,-.4,.4,0),oy:n(e.oy,-.5,.5,0),bb:n(e.bb,50,150,100),bl:n(e.bl,0,12,0),bd:en(e.bd,['none','simple','gold','frame'],'none'),or:s(e.or,12)||'',lz:n(e.lz,60,200,100),lo:n(e.lo,.2,1,1),lp:en(e.lp,['bc','bl','br','tl','tr'],'bc'),vd:en(+e.vd,[0,10,15,30,60],0),vz:+!!(e.vz??1),bm:en(e.bm,['solid','grad','theme'],'solid'),gk:en(e.gk,['linear','radial'],'linear'),ga:n(e.ga,0,360,160),gp:en(e.gp,['c','t','b','l','r'],'c'),gn:+e.gn===2?2:3,et:s(e.et,12)||'',eb:s(e.eb,12)||'',tg:typeof e.tg==='string'?e.tg.slice(0,80):DE.tg,so:+!!(e.so??1),vr:+e.vr===1080?1080:720,vq:en(e.vq,['l','m','h'],'m'),vf:en(e.vf,['auto','mp4','webm'],'auto')}}}
+/* छिपे हुए कंट्रोल अब दिखाई देते हैं (हैंडलर वही रहते हैं) */
+(function(){const L=$('legacy'),q=s=>L.querySelector(s),row=s=>q(s).parentElement,tx=(s,m)=>L.querySelectorAll(s).forEach(b=>b.textContent=m[b.dataset.v!=null?b.dataset.v:b.dataset.l]);
+tx('[data-k=al]',{l:'बाएँ',c:'बीच',r:'दाएँ'});tx('[data-k=tp]',{auto:'ऑटो',top:'ऊपर',mid:'बीच',bot:'नीचे'});tx('[data-k=or]',{'':'कोई नहीं','ॐ':'ॐ','🪔':'🪔','श्रीराम':'श्रीराम','❀':'❀'});tx('[data-k=lp]',{bc:'नीचे बीच',bl:'नीचे बाएँ',br:'नीचे दाएँ',tl:'ऊपर बाएँ',tr:'ऊपर दाएँ'});tx('[data-l]',{round:'गोल',square:'चौकोर',png:'मूल'});
+q('[data-k=sh]').parentElement.append(' शैडो');q('[data-k=ol]').parentElement.append(' आउटलाइन');
+const put=(p,t,...n)=>$(p).append(mk('label','',t),...n),sr=mk('div','row');sr.append(q('[data-k=sh]').parentElement,q('[data-k=ol]').parentElement);
+const t=$('trp');t.className='chip';t.textContent='↺ टेक्स्ट की जगह रीसेट';
+put('p1','अलाइनमेंट',row('[data-k=al]'));put('p1','ऊपर-नीचे की जगह',row('[data-k=tp]'));put('p1','टेक्स्ट की पारदर्शिता',q('[data-k=ta]'));put('p1','लाइन के बीच की दूरी',q('[data-k=ls]'));put('p1','टेक्स्ट इफ़ेक्ट',sr);$('p1').append(t);
+put('p2','फ़ोटो की चमक (फ़ोटो कार्ड स्टाइल)',q('[data-k=bb]'));put('p2','फ़ोटो का ब्लर',q('[data-k=bl]'));
+put('p0','ऊपर का चिह्न',row('[data-k=or]'));put('p0','तैयार डिज़ाइन',$('tpr'));
+put('p3','लोगो का आकार-रूप',row('[data-l=round]'));put('p3','लोगो की पारदर्शिता',q('[data-k=lo]'));put('p3','नाम/लोगो की जगह (फ़ोटो कार्ड / भक्ति)',row('[data-k=lp]'));syncUI()})();
+document.querySelectorAll('button[title]:not([aria-label]),.sw[title]').forEach(b=>b.setAttribute('aria-label',b.title));
+/* फ़ॉन्ट: बाकी फ़ॉन्ट तभी लोड हों जब सूची दिखे (धीमे नेट पर सिर्फ़ चुनने पर) */
+(()=>{const cn=navigator.connection;if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')))return;if(!window.IntersectionObserver)return;const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();FO.forEach(fontLink)}},{root:$('pnl')});io.observe($('ffc'))})();
+/* ऑफ़लाइन संदेश */
+const off=mk('div','','⚠️ इंटरनेट बंद है। एडिटर चल रहा है, पर नए फ़ॉन्ट और सुविचार लाइब्रेरी अपडेट नहीं होंगे।');off.id='off';off.setAttribute('role','status');off.hidden=navigator.onLine;document.body.appendChild(off);
+addEventListener('online',()=>{off.hidden=true;loadQuotes()});addEventListener('offline',()=>off.hidden=false);
+/* कीबोर्ड */
+const kbU=()=>{const a=document.activeElement,k=a&&/INPUT|TEXTAREA/.test(a.tagName)&&window.visualViewport&&visualViewport.height<screen.height*.6;document.body.classList.toggle('kb',!!k)};
+addEventListener('focusin',kbU);addEventListener('focusout',()=>setTimeout(kbU,100));window.visualViewport&&visualViewport.addEventListener('resize',kbU);
+/* AI Background: सुरक्षित सर्वर-प्रॉक्सी या प्लेटफ़ॉर्म API; वरना साफ़ संदेश */
+function cleanSvg(t){t=String(t||'');if(!/^\s*<svg[\s>]/i.test(t)||!/viewBox/i.test(t))return null;t=t.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/javascript:/gi,'').replace(/(xlink:)?href\s*=\s*"(https?:)?\/\/[^"]*"/gi,'');return t.replace(/<svg([^>]*)>/,(m,a)=>'<svg'+a.replace(/\s(width|height)="[^"]*"/g,'')+' width="1080" height="1080">')}
+const aiOK=()=>!!(AI_ENDPOINT||(window.claude&&window.claude.use));
+if(!aiOK()){$('bs-ai').insertBefore(mk('div','hint','AI Background सेवा इस ब्राउज़र/होस्टिंग पर उपलब्ध नहीं है। Solid Color, Gradient, थीम और फ़ोटो विकल्प पूरी तरह काम करते हैं।'),$('bst'))}
+$('bai').onclick=async()=>{const q=$('q').value.trim();if(!q){bm('पहले सुविचार लिखें।');return}
+if(!aiOK()){bm('AI Background सेवा उपलब्ध नहीं है। Solid, Gradient या थीम इस्तेमाल करें।');return}
+$('bai').disabled=true;bm('AI बैकग्राउंड बना रहा है...');
+try{let r;const P='सुविचार के भाव के अनुसार बिना टेक्स्ट वाला सिनेमैटिक SVG बैकग्राउंड बनाओ। सिर्फ़ JSON लौटाओ: {"prompt":"अंग्रेज़ी इमेज प्रॉम्प्ट","svg":"<svg viewBox=\\"0 0 1080 1080\\" xmlns=\\"http://www.w3.org/2000/svg\\">...</svg>"}। नीचे का 40% हिस्सा गहरा रहे, 2500 अक्षरों के अंदर। सुविचार: ';
+if(AI_ENDPOINT){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);const res=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quote:q}),signal:ac.signal});clearTimeout(t);if(!res.ok)throw 0;r=await res.json()}
+else{const sm=await window.claude.use('sample');if(!sm)throw 0;r=await sm.json(P+q)}
+const svg=cleanSvg(r&&r.svg);if(svg&&await setBg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))){E.bm='theme';if(sty!=='gold')sty='cine';sync();bm('AI बैकग्राउंड तैयार!');await makePhoto();if(r.prompt){$('pr').value=String(r.prompt).slice(0,900);$('pr').hidden=false}}else bm('AI से सही बैकग्राउंड नहीं मिला, फिर कोशिश करें।')}
+catch(e){bm('AI Background सेवा अभी जवाब नहीं दे रही। बाकी बैकग्राउंड विकल्प इस्तेमाल करें।')}
+$('bai').disabled=false};
+/* सुविचार लाइब्रेरी: त्रुटि संदेश + Retry */
+const _rLib=rLib;rLib=function(b){_rLib(b);if(QERR){const d=mk('div','hc');d.append(mk('div','qt',QERR));const r=mk('button','gb','🔄 फिर कोशिश करें');r.onclick=()=>loadQuotes();d.append(r);b.insertBefore(d,b.children[1])}};
+/* वीडियो: रेंडर कैश + फ़ॉर्मेट/रिज़ॉल्यूशन/बिटरेट */
+let EXP=false;const BGC={},cvn=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const _bgD=bgDraw,_cF=cFill;
+bgDraw=function(x,w,h,i){if(!EXP)return _bgD(x,w,h,i);const k='b'+i+'_'+w+'_'+h;let c=BGC[k];if(!c){c=BGC[k]=cvn(w,h);_bgD(c.getContext('2d'),w,h,i)}x.drawImage(c,0,0)};
+cFill=function(x,w,h){if(!EXP)return _cF(x,w,h);const k='c'+[E.bm,E.sc,E.gk,E.ga,E.gp,E.gn,E.g1,E.g2,E.g3,w,h].join('_');let c=BGC[k];if(!c){c=BGC[k]=cvn(w,h);_cF(c.getContext('2d'),w,h)}x.drawImage(c,0,0)};
+const VM=[['mp4','video/mp4;codecs=avc1,mp4a.40.2'],['mp4','video/mp4'],['webm','video/webm;codecs=vp9,opus'],['webm','video/webm;codecs=vp8,opus'],['webm','video/webm']],VB={l:[1.5e6,4e6],m:[3e6,7e6],h:[5e6,12e6]};
+const vSup=()=>window.MediaRecorder?VM.filter(m=>MediaRecorder.isTypeSupported(m[1])):[];
+(()=>{const u=vSup(),has=e=>u.some(m=>m[0]===e)?'✅':'❌';$('vsup').textContent=window.MediaRecorder?'इस ब्राउज़र में MP4 '+has('mp4')+'  WebM '+has('webm')+'। WebM कुछ पुराने फ़ोन/ऐप में नहीं चलता।':'इस ब्राउज़र में वीडियो बनाना समर्थित नहीं है।'})();
+function vAlt(blob,why){menu(why,[['💾 जो फ़ाइल बनी है वही डाउनलोड करें',()=>save(blob,'suvichar.'+vext)],...(MP4_ENDPOINT?[['🔁 MP4 में बदलें (सर्वर)',async()=>{try{toast('MP4 बन रही है...');const r=await fetch(MP4_ENDPOINT,{method:'POST',body:blob});if(!r.ok)throw 0;save(await r.blob(),'suvichar.mp4')}catch(e){toast('MP4 कन्वर्जन अभी उपलब्ध नहीं है।')}}]]:[['ℹ️ MP4 के लिए किसी वीडियो कन्वर्टर ऐप/वेबसाइट से इस WebM को बदलें',()=>{}]])])}
+$('bv').onclick=async()=>{
+if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){msg('इस ब्राउज़र में वीडियो नहीं बन सकता।');menu('वैकल्पिक',[['💾 इसके बदले फ़ोटो डाउनलोड करें',()=>photo&&save(photo,'suvichar.png')]]);return}
+const sup=vSup(),want=E.vf,vr=+E.vr===1080?1080:720,mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4;
+let pick=(want==='webm'?sup.filter(m=>m[0]==='webm'):sup.filter(m=>m[0]==='mp4')).concat(sup)[0];if(!pick){msg('इस ब्राउज़र में कोई वीडियो फ़ॉर्मेट समर्थित नहीं है।');return}
+if(vr===1080&&(mem<=2||cores<=4)&&!confirm('आपका फ़ोन 1080p के लिए धीमा हो सकता है (अटक या क्रैश संभव)। फिर भी 1080p में बनाएँ?'))return;
+const mp4Missing=want==='mp4'&&pick[0]!=='mp4';
+$('bv').disabled=true;msg('वीडियो बन रहा है, कृपया रुकें...');EXP=true;
+try{await fonts();await loadF();
+const c=cvn(0,0);[c.width,c.height]=dims(vr);const x=c.getContext('2d');
+AC=AC||new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
+const dest=AC.createMediaStreamDestination(),n=$('q').value.trim().split(/\s+/).length,
+dur=voice?Math.max(6,voice.duration+2.5):(+E.vd||Math.min(20,Math.max(8,5+n*0.7))),rd=voice?voice.duration:dur*0.7;
+if($('mu').checked)music(AC,dest,dur,voice?0.1:0.22);
+if(voice){const s2=AC.createBufferSource();s2.buffer=voice;s2.connect(dest);s2.start(AC.currentTime+0.5)}
+const st=new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]),
+rec=new MediaRecorder(st,{mimeType:pick[1],videoBitsPerSecond:VB[E.vq||'m'][vr===1080?1:0]}),ch=[];
+rec.ondataavailable=e=>e.data.size&&ch.push(e.data);const done=new Promise(r=>rec.onstop=r);
+rec.start();const t0=performance.now();
+await new Promise(res=>{(function f(){const t=(performance.now()-t0)/1000-0.5;if(E.vz){x.save();const zz=1+.07*cl((t+.5)/dur);x.translate(c.width/2,c.height/2);x.scale(zz,zz);x.translate(-c.width/2,-c.height/2)}draw(x,c.width,c.height,cl(t/rd));if(E.vz)x.restore();if(t+0.5<dur)requestAnimationFrame(f);else res()})()});
+rec.stop();await done;
+const type=rec.mimeType||pick[1];video=new Blob(ch,{type});vext=type.includes('mp4')?'mp4':'webm';
+const v=$('vid');if(v.src&&v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.hidden=false;v.src=URL.createObjectURL(video);v.onerror=()=>{msg('प्रीव्यू नहीं दिख रहा।');vAlt(video,'प्रीव्यू नहीं चला, पर फ़ाइल बनी है')};
+msg('वीडियो तैयार ('+vext.toUpperCase()+', '+vr+'p)! ⋮ से शेयर या सेव करें।');
+if(mp4Missing)vAlt(video,'इस ब्राउज़र में MP4 नहीं बन सकता, WebM बना है')
+}catch(e){msg('वीडियो नहीं बन सका: '+(e&&e.message||'अज्ञात समस्या')+'। 720p और कम क्वालिटी आज़माएँ।')}
+EXP=false;Object.keys(BGC).forEach(k=>delete BGC[k]);$('bv').disabled=false};
+/* गैलरी प्रबंधन */
+const GLIM=300*1048576,mb=n=>(n/1048576).toFixed(1)+' MB';
+async function gStats(){const a=(await gtx('readonly',s=>s.getAll()))||[];let p=0,v=0,sz=0;a.forEach(i=>{i.v?v++:p++;sz+=(i.b&&i.b.size)||0});let q=null;try{q=await navigator.storage.estimate()}catch(e){}return{a,p,v,sz,q}}
+const _gAdd=gAdd;gAdd=function(b,n){_gAdd(b,n);setTimeout(async()=>{const s=await gStats();if(s.sz>GLIM)toast('⚠️ गैलरी '+mb(s.sz)+' हो गई है। पुरानी फ़ाइलें चुनकर हटाएँ।')},900)};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+async function rGal(b){b.innerHTML='';b.append(mk('h2','','🗂️ मेरी गैलरी'));const info=mk('p','mt'),bar=mk('div','ra'),g=mk('div','gg');b.append(info,bar,g);
+const S=await gStats();if(vw!=='gal')return;const sel=new Set();let mode=false;
+let t=S.p+' फ़ोटो, '+S.v+' वीडियो · '+mb(S.sz);if(S.q&&S.q.quota)t+=' · फ़ोन स्टोरेज: '+mb(S.q.usage)+' / '+mb(S.q.quota);info.textContent=t;
+if(S.sz>GLIM||(S.q&&S.q.quota&&S.q.usage/S.q.quota>.8))info.append(mk('br'),mk('b','','⚠️ जगह कम हो रही है। पुरानी फ़ाइलें हटाएँ या बैकअप लें।'));
+if(!S.a.length){g.replaceWith(mk('p','mt','गैलरी अभी खाली है।'));return}
+const tg2=mk('button','sb','☑️ चुनकर हटाएँ'),del=mk('button','gb','🗑️ चुनी हुई हटाएँ (0)');del.hidden=true;bar.append(tg2,del);
+const upd=()=>del.textContent='🗑️ चुनी हुई हटाएँ ('+sel.size+')';
+tg2.onclick=()=>{mode=!mode;sel.clear();upd();del.hidden=!mode;tg2.textContent=mode?'✖ चुनना बंद':'☑️ चुनकर हटाएँ';g.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'))};
+del.onclick=async()=>{if(!sel.size)return;if(!confirm(sel.size+' फ़ाइलें हमेशा के लिए हटानी हैं? यह वापस नहीं होगा।'))return;await gtx('readwrite',s=>{sel.forEach(id=>s.delete(id))});toast('फ़ाइलें हटा दी गईं।');rGal($('hb'))};
+S.a.slice().reverse().forEach(it=>{const d=mk('div'),u=URL.createObjectURL(it.b);d.innerHTML=it.v?'<video src="'+u+'" muted playsinline preload="metadata"></video><i>▶</i>':'<img src="'+u+'" alt="">';
+d.onclick=()=>{if(mode){sel.has(it.id)?sel.delete(it.id):sel.add(it.id);d.classList.toggle('sel',sel.has(it.id));upd();return}
+menu(it.v?'वीडियो':'फ़ोटो',[['💬 WhatsApp पर भेजें',()=>waShare(it.b,it.n,it.b.type)],['📤 शेयर करें',()=>share(it.b,it.n,it.b.type)],['💾 फ़ोन में सेव करें',()=>save(it.b,it.n)],['🗑️ गैलरी से हटाएँ',async()=>{if(confirm('यह फ़ाइल गैलरी से हटानी है?')){await gtx('readwrite',s=>s.delete(it.id));rGal($('hb'))}}]])};g.appendChild(d)})}
+/* बैकअप / रीस्टोर (गैलरी सहित) */
+const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
+function rSet(b){b.innerHTML='<h2>⚙️ सेटिंग्स</h2><div class="hc"><div class="qt">💾 बैकअप और रीस्टोर</div><p class="mt"><b>शामिल:</b> डिज़ाइन सेटिंग (टेक्स्ट, रंग, बॉर्डर, इमोजी, फ़ॉन्ट, स्टाइल), लोगो, बैकग्राउंड फ़ोटो, पसंदीदा सुविचार, हाल के रंग और (आपकी मर्ज़ी से) गैलरी की फ़ोटो/वीडियो।<br><b>शामिल नहीं:</b> सुविचार लाइब्रेरी (दोबारा डाउनलोड होती है) और वह वीडियो जो गैलरी में सेव नहीं हुआ।</p><div class="ra"><button class="gb" id="bk">बैकअप डाउनलोड</button><label class="sb" for="rf">रीस्टोर करें</label><input type="file" id="rf" accept=".json,application/json" hidden></div><div class="ra" style="margin-top:8px"><button class="sb" id="ud">↩️ रीस्टोर से पहले की सेटिंग वापस लाएँ</button></div></div><div class="hc"><div class="qt">🗑️ डेटा मिटाएँ</div><p class="mt">पसंदीदा, सेटिंग और गैलरी सब हट जाएगा। पहले पूछा जाएगा।</p><button class="sb" id="cl">सारा डेटा मिटाएँ</button></div><div class="hc"><div class="qt">📲 ऑफ़लाइन / इंस्टॉल</div><p class="mt">एक बार खुलने के बाद एडिटर बिना इंटरनेट भी खुलता है। नए फ़ॉन्ट और सुविचार लाइब्रेरी के लिए इंटरनेट चाहिए।</p></div><div class="hc"><div class="qt">☁️ क्लाउड बैकअप</div><p class="mt">अभी चालू नहीं है। तब तक JSON बैकअप इस्तेमाल करें।</p></div>';
+$('ud').hidden=!LS('sv_pre_restore',null);
+$('bk').onclick=async()=>{const wg=confirm('गैलरी की फ़ोटो/वीडियो भी बैकअप में जोड़ें?\nफ़ाइल काफ़ी बड़ी हो सकती है।\n\nOK = जोड़ें, Cancel = सिर्फ़ सेटिंग और सुविचार');const gal=[];if(wg){toast('गैलरी जोड़ी जा रही है...');for(const it of ((await gtx('readonly',s=>s.getAll()))||[])){const d=await b2d(it.b);if(d)gal.push({n:it.n,t:it.t,v:!!it.v,d})}}
+await save(new Blob([JSON.stringify({app:'suvichar-lab',v:2,saved:Date.now(),state:LS(SK,null),favs,recent:LS(RK,[]),gallery:gal,galleryIncluded:wg})],{type:'application/json'}),'suvichar-backup.json')};
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text());if(d.app!=='suvichar-lab'||!(d.v>=1&&d.v<=2))throw 0}catch(_){toast('यह सही बैकअप फ़ाइल नहीं है।');return}
+const gl=(d.gallery||[]).filter(i=>i&&typeof i.d==='string'&&/^data:(image|video)\//.test(i.d));
+if(!confirm('बैकअप लगाने पर:\n• डिज़ाइन सेटिंग बैकअप वाली हो जाएँगी\n• पसंदीदा सुविचार मौजूदा सूची में जुड़ेंगे\n• गैलरी में '+gl.length+' फ़ाइलें जुड़ेंगी (मौजूदा फ़ाइलें नहीं हटेंगी)\n\nपहले मौजूदा सेटिंग की सुरक्षित कॉपी बनेगी। जारी रखें?'))return;
+if(!LW('sv_pre_restore',{t:Date.now(),state:LS(SK,null),favs,recent:LS(RK,[])})&&!confirm('मौजूदा सेटिंग की सुरक्षित कॉपी नहीं बन सकी। फिर भी जारी रखें?'))return;
+ready=false;const st=d.state?migrate(d.state):null;if(st)LW(SK,st);
+LW('sv_fav',[...new Set([...(Array.isArray(d.favs)?d.favs:[]).filter(x=>typeof x==='string'),...favs])]);
+if(Array.isArray(d.recent))LW(RK,[...new Set(d.recent.map(normHex).filter(Boolean))].slice(0,12));
+const have=new Set(((await gtx('readonly',s=>s.getAll()))||[]).map(i=>i.n+'|'+i.t));
+for(const it of gl){if(have.has(it.n+'|'+it.t))continue;try{const bl=await (await fetch(it.d)).blob();await gtx('readwrite',s=>s.add({b:bl,n:String(it.n||'file'),t:+it.t||Date.now(),v:!!it.v}))}catch(_){}}
+toast('रीस्टोर हो गया, ऐप दोबारा खुल रहा है...');setTimeout(()=>location.reload(),900)};
+$('ud').onclick=()=>{const p=LS('sv_pre_restore',null);if(!p||!confirm('रीस्टोर से पहले वाली सेटिंग और पसंदीदा वापस लाएँ? (गैलरी में जुड़ी फ़ाइलें रहेंगी)'))return;ready=false;if(p.state)LW(SK,p.state);LW('sv_fav',p.favs||[]);LW(RK,p.recent||[]);localStorage.removeItem('sv_pre_restore');location.reload()};
+$('cl').onclick=()=>{if(!confirm('पक्का? पसंदीदा, सेटिंग और गैलरी सब मिट जाएगा।'))return;ready=false;try{[SK,'sv_fav',RK,'sv_pre_restore','sv_guide','sv_quotes'].forEach(k=>localStorage.removeItem(k));indexedDB.deleteDatabase('sv_gal')}catch(e){}location.reload()}}
+/* पहली बार का 3-स्टेप परिचय */
+function guide(){const d=mk('div'),S3=[['1️⃣ अपना सुविचार लिखें या चुनें','टेक्स्ट टैब में सुविचार लिखें, या "📖 सुविचार चुनें" दबाएँ।'],['2️⃣ बैकग्राउंड और डिज़ाइन चुनें','बैकग्राउंड टैब में रंग, ग्रेडिएंट या थीम और स्टाइल टैब में डिज़ाइन चुनें।'],['3️⃣ फ़ोटो सेव करें या शेयर करें','नीचे "सेव करें" या "शेयर करें" दबाएँ।']];let i=0;
+const t=mk('h2'),p=mk('p','mt'),r=mk('div','ra'),n=mk('button','gb'),s=mk('button','sb','छोड़ें');const fin=()=>{LW('sv_guide',1);sh.classList.remove('on')};
+const show=()=>{t.textContent=S3[i][0];p.textContent=S3[i][1]+'  ('+(i+1)+'/3)';n.textContent=i<2?'आगे →':'शुरू करें ✅'};n.onclick=()=>{if(i<2){i++;show()}else fin()};s.onclick=fin;r.append(n,s);d.append(t,p,r,mk('p','hint','यह परिचय बाद में ⋮ मेन्यू → "🎓 परिचय" से दोबारा देख सकते हैं।'));show();openSh(d)}
+/* ⋮ मेन्यू: ज़ूम, ग्रिड, नया, कॉपी भी उपलब्ध */
+const doReset=()=>{if(!confirm('पक्का? एडिटर की सारी सेटिंग मिट जाएगी।'))return;ready=false;try{localStorage.removeItem(SK)}catch(e){}location.reload()};
+$('tmore').onclick=()=>menu('और विकल्प',[['सेव करें',null],...(saveItems()||[]),['शेयर करें',null],...(shareItems()||[]),['प्रीव्यू',null],['🔍 ज़ूम बदलें (अभी '+Math.round(zm*100)+'%)',()=>$('tz').click()],['▦ ग्रिड चालू/बंद',()=>$('tgrid').click()],['और',null],['✍️ नया (खाली) सुविचार',()=>$('tnew').click()],['📋 सुविचार कॉपी करें',()=>$('tcp').click()],['📅 हफ़्ते की 7 फ़ोटो बनाएँ',()=>weekly(7)],['🔟 10 फ़ोटो एक साथ बनाएँ',()=>weekly(10)],['🔄 एडिटर रीसेट',doReset],['❓ सहायता',helpSheet],['🎓 परिचय दोबारा देखें',guide]]);
+$('tz').onclick=()=>{zm=zm>=2.4?1:zm*1.6;fit();toast('ज़ूम '+Math.round(zm*100)+'%')};
+if(!LS('sv_guide',0))setTimeout(guide,800);
+
 go('edit');
 
 commit();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").then(function(r){r.onupdatefound=function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller&&typeof toast==="function")toast("नया वर्ज़न तैयार है। ऐप दोबारा खोलें।")})}}).catch(function(){})})}</script>
 </body>
 </html>
 
