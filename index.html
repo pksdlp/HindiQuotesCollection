@@ -129,7 +129,7 @@ input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#f
 .chip,.ib,.go,.tb,.qi,#qc button,.ra button,.sb,#ab button,#nv button{min-height:44px;min-width:44px}
 .pal .sw{width:44px;height:44px}
 :focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
-#off{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);background:#92400e;color:#fff;text-align:center;font-size:13px;padding:4px 8px;z-index:60}
+#off{flex:none;background:#92400e;color:#fff;text-align:center;font-size:12px;line-height:1.3;padding:3px 8px;pointer-events:none}#off[hidden]{display:none}
 body.kb #pnl{height:auto;flex:1 1 auto;min-height:96px}body.kb #stage{flex:0 0 24%}
 .sel{outline:4px solid var(--acc);outline-offset:-4px}
 </style>
@@ -676,8 +676,8 @@ document.querySelectorAll('button[title]:not([aria-label]),.sw[title]').forEach(
 /* फ़ॉन्ट: बाकी फ़ॉन्ट तभी लोड हों जब सूची दिखे (धीमे नेट पर सिर्फ़ चुनने पर) */
 (()=>{const cn=navigator.connection;if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')))return;if(!window.IntersectionObserver)return;const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();FO.forEach(fontLink)}},{root:$('pnl')});io.observe($('ffc'))})();
 /* ऑफ़लाइन संदेश */
-const off=mk('div','','⚠️ इंटरनेट बंद है। एडिटर चल रहा है, पर नए फ़ॉन्ट और सुविचार लाइब्रेरी अपडेट नहीं होंगे।');off.id='off';off.setAttribute('role','status');off.hidden=navigator.onLine;document.body.appendChild(off);
-addEventListener('online',()=>{off.hidden=true;loadQuotes()});addEventListener('offline',()=>off.hidden=false);
+const off=mk('div','','⚠️ इंटरनेट बंद है। एडिटर चल रहा है, पर नए फ़ॉन्ट और सुविचार लाइब्रेरी अपडेट नहीं होंगे।');off.id='off';off.setAttribute('role','status');off.hidden=navigator.onLine;$('top').after(off);let offT;const offShow=()=>{off.hidden=false;clearTimeout(offT);offT=setTimeout(()=>off.hidden=true,6000)};if(!navigator.onLine)offShow();
+addEventListener('online',()=>{off.hidden=true;loadQuotes()});addEventListener('offline',offShow);
 /* कीबोर्ड */
 const kbU=()=>{const a=document.activeElement,k=a&&/INPUT|TEXTAREA/.test(a.tagName)&&window.visualViewport&&visualViewport.height<screen.height*.6;document.body.classList.toggle('kb',!!k)};
 addEventListener('focusin',kbU);addEventListener('focusout',()=>setTimeout(kbU,100));window.visualViewport&&visualViewport.addEventListener('resize',kbU);
