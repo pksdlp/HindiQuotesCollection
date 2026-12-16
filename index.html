@@ -5,7 +5,7 @@
 <title>सुविचार लैब</title>
 <meta name="claude:search" content="सुविचार लैब: हिंदी सुविचार की फ़ोटो और वीडियो बनाने का एडिटर। ऊपर टूलबार, बीच में कैनवास और नीचे थीम, टेक्स्ट, बैकग्राउंड, लोगो और वीडियो के टैब, PixelLab जैसा इंटरफ़ेस। Quote maker, status editor.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&family=Mukta:wght@800&family=Yatra+One&family=Rozha+One&family=Kalam:wght@700&family=Baloo+2:wght@700&family=Khand:wght@700&family=Eczar:wght@700&family=Amita:wght@700&family=Tiro+Devanagari+Hindi&family=Baloo+Bhai+2:wght@700&family=Yantramanav:wght@700&family=Palanquin+Dark:wght@600&family=Poppins:wght@600&family=Sarala:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&family=Mukta:wght@800&family=Yatra+One&family=Rozha+One&family=Kalam:wght@700&family=Baloo+2:wght@700&family=Khand:wght@700&family=Eczar:wght@700&family=Amita:wght@700&family=Tiro+Devanagari+Hindi&family=Baloo+Bhai+2:wght@700&family=Yantramanav:wght@700&family=Palanquin+Dark:wght@600&family=Poppins:wght@600&family=Sarala:wght@700&family=Gotu&display=swap" rel="stylesheet">
 <style>
 :root{--top:#141414;--stage:#1b1b1b;--panel:#232323;--ink:#f1ece0;--line:#454033;--acc:#e0b64a;--onacc:#1a1a1a;--in:#2c2c2c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -105,7 +105,10 @@ input[type=range]{width:100%}
 </div>
 <div id="pnl">
 <div class="pn on" id="p1">
-<label for="q">सुविचार</label><textarea id="q">कर्म करो, फल की चिंता मत करो। सच्चा सुख सेवा और संतोष में है।</textarea>
+<label for="q">सुविचार</label><textarea id="q">ना जाने कैसा रिश्ता है
+इस दिल का तुमसे,
+धड़कना भूल सकता है
+पर तुम्हारा नाम नहीं ।</textarea>
 <div class="row" style="margin-top:6px"><button class="chip" id="tq">📖 सुविचार चुनें</button><button class="chip" id="tlib">🗂️ लाइब्रेरी</button><button class="chip" id="tday">🌅 आज का</button></div>
 <label>फ़ॉन्ट</label><div class="fg" id="ffc"></div>
 <label for="fs">टेक्स्ट साइज़</label><input type="range" id="fs" min="60" max="160" value="100">
@@ -243,8 +246,8 @@ $('pr').value=r.prompt||'';$('pr').hidden=!r.prompt;if(r.prompt)bm($('st').textC
 }catch(e){bm('AI बैकग्राउंड नहीं बन सका'+(e&&e.code==='not_granted'?' (अनुमति नहीं मिली)':'')+'।')}
 $('bai').disabled=false};
 $('pr').onclick=()=>$('pr').select();
-const FO=[['Hind','700','हिंद (बोल्ड)'],['Mukta','800','मुक्ता'],['Yatra One','400','यात्रा'],['Rozha One','400','रोज़ा'],['Kalam','700','कलम (हस्तलिपि)'],['Baloo 2','700','बालू'],['Khand','700','खंड'],['Eczar','700','एकज़ार'],['Amita','700','अमिता'],['Tiro Devanagari Hindi','400','तिरो (क्लासिक)'],['Baloo Bhai 2','700','बालू भाई (गोल)'],['Yantramanav','700','यंत्रमानव'],['Palanquin Dark','600','पालकी'],['Poppins','600','पॉपिन्स'],['Sarala','700','सरला']];
-let logo=null,lshape='round',bgi=0,fi=FO.findIndex(f=>f[0]==='Baloo Bhai 2'),tm;
+const FO=[['Hind','700','हिंद (बोल्ड)'],['Mukta','800','मुक्ता'],['Yatra One','400','यात्रा'],['Rozha One','400','रोज़ा'],['Kalam','700','कलम (हस्तलिपि)'],['Baloo 2','700','बालू'],['Khand','700','खंड'],['Eczar','700','एकज़ार'],['Amita','700','अमिता'],['Tiro Devanagari Hindi','400','तिरो (क्लासिक)'],['Baloo Bhai 2','700','बालू भाई (गोल)'],['Yantramanav','700','यंत्रमानव'],['Palanquin Dark','600','पालकी'],['Poppins','600','पॉपिन्स'],['Sarala','700','सरला'],['Gotu','400','गोटू (रेगुलर)']];
+let logo=null,lshape='round',bgi=0,fi=FO.findIndex(f=>f[0]==='Gotu'),tm;
 const QF=s=>FO[fi][1]+' '+s+'px \''+FO[fi][0]+'\',sans-serif';
 const FM=()=>$('fs').value/100;
 const loadF=()=>document.fonts.load(QF(40),'सुविचार').catch(()=>{});
@@ -387,15 +390,16 @@ try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){try{d.bg='';d.logo='';lo
 $('mu').addEventListener('change',persist);
 (async function loadState(){let d=null;try{d=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
 if(!d){ready=true;return}
+d={au:d.au,logo:d.logo,mu:d.mu,mode:d.mode,E:(d.E&&d.E.tg!=null)?{tg:d.E.tg}:{}};
 const S=(id,v)=>{if(v!=null)$(id).value=v};S('q',d.q);S('au',d.au);S('hd',d.hd);S('fs',d.fs);
-if(T[d.theme])theme=d.theme;if(d.size)size=d.size;if(d.sty)sty=d.sty;bgi=BG[d.bgi]?d.bgi:0;fi=FO[d.fi]?d.fi:0;$('ff').value=fi;if(d.lshape)lshape=d.lshape;$('mu').checked=d.mu!==false;
+if(T[d.theme])theme=d.theme;if(d.size)size=d.size;if(d.sty)sty=d.sty;bgi=BG[d.bgi]?d.bgi:0;fi=FO[d.fi]?d.fi:fi;$('ff').value=fi;if(d.lshape)lshape=d.lshape;$('mu').checked=d.mu!==false;
 if(d.mode)document.documentElement.dataset.theme=d.mode;
 [...$('th').children].forEach((c,i)=>c.classList.toggle('on',i===theme));
 document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c.dataset.s===size));
 document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y===sty));
 document.querySelectorAll('[data-l]').forEach(c=>c.classList.toggle('on',c.dataset.l===lshape));
 tg();
-Object.assign(E,d.E||{});if(!d.E||!d.E.bm)E.bm='theme';syncUI();if(d.bg)await setBg(d.bg);
+Object.assign(E,d.E||{});syncUI();if(d.bg)await setBg(d.bg);
 if(d.logo)await new Promise(r=>{const im=new Image();im.onload=()=>{logo=im;logoSrc=d.logo;r()};im.onerror=r;im.src=d.logo});
 ready=true;await makePhoto();commit()})();
 
@@ -560,14 +564,15 @@ if(tl){x.font='500 '+30*u*k+'px Hind,sans-serif';x.textAlign='center';const tw=x
 if(E.so){const sp=(w-300*u)/5,cy=yT+112*u*k,r=34*u*k,nms=['ShareChat','Facebook','Instagram','WhatsApp','Telegram'];x.font='500 '+22*u*k+'px Hind,sans-serif';x.textAlign='center';
 nms.forEach((n,i)=>{const cx=w/2+(i-2)*sp;gsocial(x,cx,cy,r,u,i,C);x.fillStyle='#e9d9ad';x.fillText(n,cx,cy+r+22*u*k);if(i<4){x.strokeStyle=C;x.globalAlpha*=.6;x.lineWidth=1.4*u;x.beginPath();x.moveTo(cx+sp/2,cy-r);x.lineTo(cx+sp/2,cy+r+26*u*k);x.stroke();x.globalAlpha/=.6}})}
 x.restore()}
+const WL=(x,q,m)=>q.split('\n').flatMap(t=>wrap(x,t,m));
 function gold(x,w,h,p){const u=w/1080,tall=h>w,C=E.bc||'#d9a93a',k=tall?1:.78;
 if(E.bm!=='theme')cFill(x,w,h);
 else{x.fillStyle='#000';x.fillRect(0,0,w,h);if(bg){const s=Math.max(w/bg.width,h/bg.height),bw=bg.width*s,bh=bg.height*s;x.drawImage(bg,(w-bw)/2,(h-bh)/2,bw,bh)}else bgDraw(x,w,h,bgi);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,w,h)}
 gframe(x,w,h,u,C);
 const yT=h-(E.so?300:130)*u*k,yN=yT-96*u*k,yD=yT-48*u*k,top=140*u,bot=yN-80*u*k,es=(tall?116:72)*u,eT=E.et?es*1.35:0,eB=E.eb?es*1.35:0,mw=w-230*u,q=$('q').value||' ';
 let fs=(tall?108:92)*u,L;const mh=bot-top-eT-eB;
-for(;fs>34*u;fs-=3*u){x.font=QF(fs);L=wrap(x,q,mw);if(L.length*fs*1.45<=mh)break}
-fs*=FM();x.font=QF(fs);L=wrap(x,q,mw);
+for(;fs>34*u;fs-=3*u){x.font=QF(fs);L=WL(x,q,mw);if(L.length*fs*1.45<=mh)break}
+fs*=FM();x.font=QF(fs);L=WL(x,q,mw);
 const lh=fs*1.45*E.ls,N=L.reduce((a,l)=>a+l.length,0),sp=x.measureText(' ').width,tH=L.length*lh,y0=top+(bot-top-(eT+tH+eB))/2+E.oy*h;
 x.textBaseline='middle';x.fillStyle='#fff';x.font=es+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.globalAlpha=cl(p/.1);
 if(E.et)x.fillText(E.et,w/2,y0+eT/2);if(E.eb)x.fillText(E.eb,w/2,y0+eT+tH+eB/2);x.globalAlpha=1;
@@ -584,7 +589,7 @@ function styUI(){$('bhx').style.display=sty==='bhakti'?'':'none';$('bdx').style.
 const _tg=tg;tg=function(){_tg();styUI()};
 const _su2=syncUI;syncUI=function(){_su2();ffUI();styUI()};
 $('ff').value=fi;sync();styUI();ffUI();syncUI();
-go('home');
+go('edit');
 
 commit();
 </script>
