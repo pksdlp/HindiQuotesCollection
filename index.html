@@ -80,9 +80,52 @@ input[type=range]{width:100%}
 .fg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 8px}
 .fg .chip{padding:6px 2px;text-align:center;font-size:17px;line-height:1.35;overflow:hidden;border-radius:12px}
 .ec .chip{padding:4px 10px;font-size:20px}
+
+/* ---- लाइट और प्रोफ़ेशनल थीम ---- */
+:root{--top:#ffffff;--stage:#e9edf2;--panel:#ffffff;--ink:#1f2937;--line:#d8dee6;--acc:#2563eb;--onacc:#ffffff;--in:#f3f5f8}
+body{color:var(--ink)}
+#top{color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.ttl{font-weight:700;font-size:17px}
+.ib{color:var(--ink)}.ib:active{background:#eef1f5}
+#cv{box-shadow:0 4px 18px rgba(15,23,42,.18)}
+#pnl{background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(15,23,42,.05)}
+#tabs{background:#fff;border-top:1px solid var(--line)}
+.tb{color:#6b7280;opacity:1}.tb.on{color:var(--acc);box-shadow:inset 0 2px 0 var(--acc)}
+label{color:#374151;font-weight:600}
+.chip{border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:500}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.sw,.pal .sw{border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sw.on,.pal .sw.on{border-color:#fff;outline:0;box-shadow:0 0 0 3px var(--acc)}
+.go{border-radius:10px;font-weight:600}
+textarea,input[type=text],select{border:1.5px solid var(--line);background:#fff}
+textarea:focus,input[type=text]:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+input[type=range]{accent-color:var(--acc)}
+input[type=color]{border:1.5px solid var(--line);border-radius:8px;background:#fff}
+#bgg canvas{border:2px solid var(--line)!important}
+#shc{background:#fff;color:var(--ink)}
+.qi{background:#fff}
+#toast{background:rgba(31,41,55,.92)}
+#qc{background:#fff;border-top:1px solid var(--line)}
+#qc button{background:#f3f5f8;border:1px solid var(--line);color:var(--ink)}
+#ab{background:#fff;border-top:1px solid var(--line)}
+#ab button{border:1.5px solid var(--acc);color:var(--acc);border-radius:10px;font-weight:600}
+#ab .abp{background:var(--acc);color:#fff}
+.hint{color:#6b7280;opacity:1}
+.cmb button,.gpv{border:1.5px solid var(--line)}
+#hv{--line:#d8dee6;--in:#f3f5f8;--ink:#1f2937;--acc:#2563eb;--onacc:#ffffff;background:#f6f7f9;color:#1f2937}
+#nv{background:#fff;border-top:1px solid var(--line)}
+#nv button{color:#6b7280}#nv button.on{color:#2563eb}
+.hc{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.hc.tq{border-color:#2563eb;background:linear-gradient(160deg,#eaf1ff,#fff)}
+.ra button,.sb{background:#f3f5f8;border:1px solid var(--line);color:#1f2937;border-radius:10px;font-weight:500}
+.ra .gb,.gb{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:600}
+.ra .gl{background:none;color:#2563eb;border-color:#2563eb}
+.tl button{background:#fff;border:1px solid var(--line);color:#1f2937}
+.gg>div{background:#e9edf2;border:1px solid var(--line)}
+.mt{color:#6b7280}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
@@ -450,7 +493,7 @@ function render(){const b=$('hb');b.onclick=null;b.innerHTML='';({home:rHome,lib
 function qrow(q,rf){const d=document.createElement('div');d.className='hc';d.innerHTML='<div class="qt">'+esc(q)+'</div><div class="ra"><button data-a="f">'+(isFav(q)?'❤️':'🤍')+'</button><button data-a="c">📋 कॉपी</button><button class="gb" data-a="p">🖼️ फ़ोटो बनाएँ</button></div>';
 d.onclick=e=>{const x=e.target.closest('button');if(!x)return;const a=x.dataset.a;if(a==='f'){togFav(q);x.textContent=isFav(q)?'❤️':'🤍';rf&&rf()}else if(a==='c')cp(q);else useQ(q)};return d}
 function rHome(b){const q=todayQ();
-b.innerHTML='<div class="mt">🪔 सुविचार लैब</div><h1 style="font-size:24px">नमस्ते! आज क्या बनाएँ?</h1><div class="hc tq"><div style="color:#e0b64a;font-weight:700;font-size:13px">🌅 आज का सुविचार</div><div class="qt" style="font-size:20px;margin:8px 0 12px">'+esc(q)+'</div><div class="ra"><button class="gb" data-a="p">🖼️ फ़ोटो बनाएँ</button><button class="gl" data-a="c">📋 कॉपी</button></div></div><div class="tl">'+[['✍️','नया सुविचार बनाएँ','new'],['📖','सुविचार लाइब्रेरी','lib'],['❤️','मेरी पसंदीदा सूची','fav'],['🎨','डिज़ाइन टेम्पलेट','tpl'],['🖼️','फ़ोटो बनाएँ','photo'],['🎬','वीडियो बनाएँ','vid'],['🗂️','मेरी गैलरी','gal'],['📅','साप्ताहिक सुविचार पैक','wk'],['⚙️','सेटिंग्स','set']].map(t=>'<button data-t="'+t[2]+'"><b>'+t[0]+'</b>'+t[1]+'</button>').join('')+'</div>';
+b.innerHTML='<div class="mt">🪔 सुविचार लैब</div><h1 style="font-size:24px">नमस्ते! आज क्या बनाएँ?</h1><div class="hc tq"><div style="color:var(--acc);font-weight:700;font-size:13px">🌅 आज का सुविचार</div><div class="qt" style="font-size:20px;margin:8px 0 12px">'+esc(q)+'</div><div class="ra"><button class="gb" data-a="p">🖼️ फ़ोटो बनाएँ</button><button class="gl" data-a="c">📋 कॉपी</button></div></div><div class="tl">'+[['✍️','नया सुविचार बनाएँ','new'],['📖','सुविचार लाइब्रेरी','lib'],['❤️','मेरी पसंदीदा सूची','fav'],['🎨','डिज़ाइन टेम्पलेट','tpl'],['🖼️','फ़ोटो बनाएँ','photo'],['🎬','वीडियो बनाएँ','vid'],['🗂️','मेरी गैलरी','gal'],['📅','साप्ताहिक सुविचार पैक','wk'],['⚙️','सेटिंग्स','set']].map(t=>'<button data-t="'+t[2]+'"><b>'+t[0]+'</b>'+t[1]+'</button>').join('')+'</div>';
 b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const a=x.dataset.a,t=x.dataset.t;
 if(a==='p')useQ(q);else if(a==='c')cp(q);else if(t==='new'){$('q').value='';dm();go('edit');setTab(1)}
 else if(['lib','fav','gal','set'].includes(t))go(t);else if(t==='tpl'){go('edit');setTab(0)}else if(t==='photo'){go('edit');setTab(1)}else if(t==='vid'){go('edit');setTab(4)}else if(t==='wk'){go('edit');weekly()}}}
