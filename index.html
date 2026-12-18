@@ -157,7 +157,7 @@ html.dk .inp:focus,html.dk #q:focus{border-color:#f0c050;box-shadow:0 0 0 3px rg
 <div class="row"><span class="lb">साइज़</span><button class="chip" id="fsm" aria-label="टेक्स्ट छोटा करें">−</button><b class="fsv" id="fsv">100%</b><button class="chip" id="fsp" aria-label="टेक्स्ट बड़ा करें">+</button><span class="lb">फ़ॉन्ट</span><select id="fsel" aria-label="फ़ॉन्ट चुनें"></select></div>
 <div class="row" id="tsw" aria-label="टेक्स्ट का रंग"><span class="lb">रंग</span></div>
 <div class="row" id="t2w" aria-label="दूसरा रंग"><span class="lb">दूसरा रंग</span></div>
-<div class="lb" style="font-weight:500">💡 कुछ शब्द दूसरे रंग में करने के लिए उन्हें *तारे* में लिखें, जैसे *नाम नहीं*। तारे न लगाएँ तो बीच के शब्द रंगेंगे।</div>
+<div class="lb" style="font-weight:500">💡 कुछ शब्द दूसरे रंग में करने के लिए उन्हें *तारे* में लिखें, जैसे *नाम नहीं*। तारे न लगाएँ तो बीच के शब्द रंगेंगे। या "↕ एक लाइन छोड़कर" दबाएँ: पहली लाइन पहले रंग में, दूसरी लाइन दूसरे रंग में, फिर यही क्रम।</div>
 </div>
 <div class="pn" id="p2">
 <div class="lb">Solid रंग</div><div class="row"><input type="color" id="scp" value="#000000" aria-label="अपनी पसंद का रंग"><span id="pal" style="display:contents"></span></div>
@@ -189,7 +189,7 @@ const EN={
 'यहाँ अपना सुविचार लिखें...':'Write your quote here...','रंग':'Colour','वर्गाकार 1:1':'Square 1:1','वापस':'Back','शेयर करें':'Share','साइज़':'Size','साइज़ 1:1':'Size 1:1','साइज़ 9:16':'Size 9:16',
 'सादे बैकग्राउंड (टेक्स्ट के लिए)':'Plain backgrounds (for text)','सुविचार लिखें':'Write quote','सुविचार लैब':'Suvichar Lab','सेव / डाउनलोड':'Save / Download','स्टाइल':'Style','स्टेटस 9:16':'Status 9:16','होम':'Home',
 '⚠️ इंटरनेट बंद है। एडिटर चल रहा है।':'⚠️ You are offline. The editor still works.','✨ गोल्ड फ़्रेम':'✨ Gold Frame',
-'💡 कुछ शब्द दूसरे रंग में करने के लिए उन्हें *तारे* में लिखें, जैसे *नाम नहीं*। तारे न लगाएँ तो बीच के शब्द रंगेंगे।':'💡 To show some words in the second colour, write them between *stars*, like *not the name*. Without stars, the middle words are coloured.',
+'💡 कुछ शब्द दूसरे रंग में करने के लिए उन्हें *तारे* में लिखें, जैसे *नाम नहीं*। तारे न लगाएँ तो बीच के शब्द रंगेंगे। या "↕ एक लाइन छोड़कर" दबाएँ: पहली लाइन पहले रंग में, दूसरी लाइन दूसरे रंग में, फिर यही क्रम।':'💡 To show some words in the second colour, write them between *stars*, like *not the name*. Without stars, the middle words are coloured. Or tap "↕ Alternate lines": line 1 in the first colour, line 2 in the second colour, and so on.','↕ एक लाइन छोड़कर':'↕ Alternate lines','एक लाइन छोड़कर दूसरा रंग':'Second colour on alternate lines',
 '📷 फ़ोटो कार्ड':'📷 Photo Card','📷 फ़ोटो बदलें':'📷 Change photo','🕉️ भक्ति कार्ड':'🕉️ Bhakti Card','🗑️ यह अपनी फ़ोटो हटाएँ':'🗑️ Remove this photo','🙏 देव कार्ड':'🙏 Dev Card',
 'मरून':'Maroon','केसरिया':'Saffron','रात्रि':'Night','हरा':'Green',
 'शिव':'Shiva','महादेव':'Mahadev','गणेश':'Ganesh','विष्णु':'Vishnu','कृष्ण':'Krishna','राधा-कृष्ण':'Radha-Krishna','राम':'Ram','हनुमान':'Hanuman','दुर्गा माँ':'Durga Maa','लक्ष्मी':'Lakshmi','सरस्वती':'Saraswati','कार्तिकेय':'Kartikeya','सूर्य देव':'Surya Dev','बालाजी':'Balaji','जगन्नाथ':'Jagannath','साईं बाबा':'Sai Baba','गायत्री':'Gayatri','वैष्णो माता':'Vaishno Mata','खाटू श्याम':'Khatu Shyam','माँ गंगा':'Maa Ganga','ॐ':'Om',
@@ -278,7 +278,7 @@ const T=[
 {n:'केसरिया',bg:['#ffd89b','#f6a04d'],tx:'#4a1000',ac:'#8a0f0f',band:'#a33a00',bt:'#fff0cf',au:'#6b0a0a'},
 {n:'रात्रि',bg:['#2a0a0a','#5b0f0f'],tx:'#fff1cf',ac:'#f0c050',band:'#1a0505',bt:'#f0c050',au:'#f0c050'},
 {n:'हरा',bg:['#f1f8e6','#cfe8b0'],tx:'#1c4a12',ac:'#c99a2e',band:'#1f5a14',bt:'#fff3c8',au:'#1c4a12'}];
-const DE={tc:'',t2:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',bm:'solid',sc:'#000000',bc:'',tg:LNG==='en'?TGE:TGH,so:1,et:'',eb:''},E={...DE};
+const DE={tc:'',t2:'',al:'c',tp:'auto',ta:1,ls:1,sh:0,ol:0,ox:0,oy:0,bb:100,bl:0,bd:'none',or:'',lz:100,lo:1,lp:'bc',bm:'solid',sc:'#000000',bc:'',tg:LNG==='en'?TGE:TGH,so:1,et:'',eb:'',ad:0},E={...DE};
 /* ===== नया: भक्ति वॉलपेपर, गोल्ड फ़्रेम, फ़ोटो कार्ड स्टाइल (डेटा और चित्रकारी) ===== */
 let curSh=0;
 const rg=(h,a)=>'rgba('+hx2(h).join(',')+','+a+')';
@@ -460,7 +460,7 @@ if(V.ul){x.fillStyle=ac;x.fillRect(w/2-90*u,y0-40*u,180*u,8*u)}
 if(V.fr){x.strokeStyle=(cust&&cL)?'rgba(0,0,0,.75)':'rgba(255,255,255,.9)';x.lineWidth=4*u;x.strokeRect(34*u,34*u,w-68*u,h-68*u);x.lineWidth=1.6*u;x.strokeRect(50*u,50*u,w-100*u,h-100*u)}
 x.font=QF(fs);x.textBaseline='middle';x.textAlign='left';
 const tc0=lt?'#1b1b1b':cT,hc=lt?'#8a0000':(th.hl||th.ac);
-for(const l of L){const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,60*u)+E.ox*w;
+for(const l of L){CURL=L.indexOf(l);const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,60*u)+E.ox*w;
 l.forEach((t,k)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a*E.ta;x.fillStyle=E.t2?(hlw(i,N)?E.t2:(E.tc||tc0)):(E.tc||((V.hl&&i>=a0&&i<a1&&!cL)?hc:tc0));ftx(x,t,px,y+(1-a)*16*u,u);px+=ws[k]+sp;i++});y+=lh}
 x.globalAlpha=cl((p-.82)/.1);if(lt){cT='#1b1b1b';cL=true}gfooter(x,w,h,u,gk,E.bc||ac,gN,gD,gT);x.globalAlpha=1;decor(x,w,h,u,th,tall)}
 /* छोटी तस्वीरें (चुनने वाली पट्टी के लिए) */
@@ -505,7 +505,7 @@ const tx0=x0+60*u,tx1=x1-60*u,ty0=y0+36*u,ty1=y1-36*u,mw=tx1-tx0,mh=ty1-ty0,q=qt
 for(;fs>30*u;fs-=3*u){x.font=QF(fs);L=WL(x,q,mw);if(L.length*fs*1.45<=mh)break}
 fs*=FM();x.font=QF(fs);L=WL(x,q,mw);
 const lh=fs*1.45*E.ls,N=L.reduce((a,l)=>a+l.length,0),sp=x.measureText(' ').width,tH=L.length*lh;let y=ty0+(mh-tH)/2+lh/2+E.oy*h,i=0;x.textAlign='left';
-for(const l of L){const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,tx0)+E.ox*w;
+for(const l of L){CURL=L.indexOf(l);const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,tx0)+E.ox*w;
 l.forEach((t,j)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a*E.ta;x.fillStyle=(E.t2&&hlw(i,N))?E.t2:(E.tc||cT);ftx(x,t,px,y+(1-a)*16*u,u);x.globalAlpha=1;px+=ws[j]+sp;i++});y+=lh}
 x.globalAlpha=1;sdraw(x,w,h,fc)}
 
@@ -528,7 +528,7 @@ for(;fs>38*u;fs-=4*u){x.font=QF(fs);L=wrap(x,qtxt(),mw);if(L.length*fs*1.55<=mh)
 fs*=FM();x.font=QF(fs);L=wrap(x,qtxt(),mw);
 const lh=fs*1.55*E.ls,N=L.reduce((a,l)=>a+l.length,0),sp=x.measureText(' ').width;let y=ty(top,bot,L.length*lh,lh,'mid')+E.oy*h,i=0;
 x.textAlign='left';const bc0=E.tc||(cust?cT:th.tx);
-for(const l of L){const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,130*u)+E.ox*w;
+for(const l of L){CURL=L.indexOf(l);const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,130*u)+E.ox*w;
 l.forEach((t,k)=>{const a=cl((p-i/(N+1)*0.8)/0.1);x.globalAlpha=a*E.ta;x.fillStyle=(E.t2&&hlw(i,N))?E.t2:bc0;ftx(x,t,px,y+(1-a)*16*u,u);x.globalAlpha=1;px+=ws[k]+sp;i++});y+=lh}
 x.globalAlpha=cl((p-0.82)/0.1);gfooter(x,w,h,u,gk,E.bc||th.ac,gN,gD,gT);x.globalAlpha=1;decor(x,w,h,u,th,tall)}
 let sty='gold',bg=null,cT='#ffffff',cL=false;
@@ -614,7 +614,8 @@ function cover(x,im,rx,ry,rw,rh,fy){const w0=cv.width,h0=cv.height,s=Math.max(rw
 const hasPhoto=()=>!!bg&&(sty==='bhakti'?BW===-2:sty==='dev'?DP===-2:E.bm==='theme');
 let HLF=null;
 function qtxt(){const raw=$('q').value||'';let on=false,out='',fl=[],cur=false,inw=false,any=false;for(const ch of raw){if(ch==='*'){on=!on;any=true;continue}if(/\s/.test(ch)){if(inw){fl.push(cur);inw=false;cur=false}out+=ch}else{if(!inw){inw=true;cur=on}else if(on)cur=true;out+=ch}}if(inw)fl.push(cur);HLF=any?fl:null;return out||' '}
-const hlw=(i,N)=>HLF?!!HLF[i]:(i>=Math.floor(N*.3)&&i<Math.ceil(N*.75));
+let CURL=0;
+const hlw=(i,N)=>E.ad?CURL%2===1:HLF?!!HLF[i]:(i>=Math.floor(N*.3)&&i<Math.ceil(N*.75));
 const SOH=(w,h)=>E.so?(h>w?96:80)*w/1080:0;
 function sdraw(x,w,h,C){if(!E.so)return;const u=w/1080,k=h>w?1:.86,r=26*u*k,cy=h-(h>w?72:62)*u,sp=(w-300*u)/5;x.save();x.globalAlpha=1;x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;for(let i=0;i<5;i++)gsocial(x,w/2+(i-2)*sp,cy,r,u,i,C);x.restore()}
 const WL=(x,q,m)=>q.split('\n').flatMap(t=>wrap(x,t,m));
@@ -630,7 +631,7 @@ const lh=fs*1.45*E.ls,N=L.reduce((a,l)=>a+l.length,0),sp=x.measureText(' ').widt
 x.textBaseline='middle';x.fillStyle='#fff';x.font=es+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.globalAlpha=cl(p/.1);
 if(E.et)x.fillText(E.et,w/2,y0+eT/2);if(E.eb)x.fillText(E.eb,w/2,y0+eT+tH+eB/2);x.globalAlpha=1;
 x.font=QF(fs);x.textAlign='left';let y=y0+eT+lh/2,i=0;
-for(const l of L){const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,110*u)+E.ox*w;
+for(const l of L){CURL=L.indexOf(l);const ws=l.map(t=>x.measureText(t).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(l.length-1);let px=ax(w,tot,110*u)+E.ox*w;
 l.forEach((t,j)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a*E.ta;x.fillStyle=(E.t2&&hlw(i,N))?E.t2:(E.tc||(cL?cT:'#fff6dc'));ftx(x,t,px,y+(1-a)*16*u,u);x.globalAlpha=1;px+=ws[j]+sp;i++});y+=lh}
 x.globalAlpha=cl((p-.82)/.1);gfooter(x,w,h,u,k,C,yN,yD,yT);x.globalAlpha=1}
 
@@ -648,7 +649,7 @@ TC.forEach(([n,c])=>{const b=document.createElement('button');b.className='chip 
 const tcl=document.createElement('span');tcl.className='lb';tcl.textContent='अपना';tsw.appendChild(tcl);const tcp=document.createElement('input');tcp.type='color';tcp.id='tcp';tcp.value='#ffffff';tcp.title='अपनी पसंद का रंग';tcp.setAttribute('aria-label','टेक्स्ट का अपना रंग चुनें');tcp.oninput=e=>{E.tc=e.target.value;ui();dm()};tsw.appendChild(tcp);
 const T2=[['सुनहरा','#ffd54f'],['केसरिया','#ff9800'],['लाल','#ff5252'],['हरा','#69f0ae'],['नीला','#40c4ff'],['गुलाबी','#ff80ab']],t2w=$('t2w');
 T2.forEach(([n,c])=>{const b=document.createElement('button');b.className='chip sw';b.title='दूसरा रंग '+n;b.setAttribute('aria-label','दूसरा रंग '+n);b.dataset.hx=c;b.style.background=c;b.onclick=()=>{E.t2=c;ui();dm()};t2w.appendChild(b)});
-{const p=document.createElement('input');p.type='color';p.id='t2p';p.value='#ffd54f';p.title='दूसरा रंग चुनें';p.setAttribute('aria-label','दूसरे रंग की पसंद');p.oninput=e=>{E.t2=e.target.value;ui();dm()};t2w.appendChild(p);const x=document.createElement('button');x.className='chip';x.textContent='✖ बंद';x.onclick=()=>{E.t2='';ui();dm()};t2w.appendChild(x)}
+{const p=document.createElement('input');p.type='color';p.id='t2p';p.value='#ffd54f';p.title='दूसरा रंग चुनें';p.setAttribute('aria-label','दूसरे रंग की पसंद');p.oninput=e=>{E.t2=e.target.value;ui();dm()};t2w.appendChild(p);const x=document.createElement('button');x.className='chip';x.textContent='✖ बंद';x.onclick=()=>{E.t2='';ui();dm()};t2w.appendChild(x);const y=document.createElement('button');y.className='chip';y.id='t2a';y.textContent='↕ एक लाइन छोड़कर';y.setAttribute('aria-label','एक लाइन छोड़कर दूसरा रंग');y.onclick=()=>{E.ad=E.ad?0:1;if(E.ad&&!E.t2)E.t2=T2[0][1];ui();dm()};t2w.appendChild(y)}
 const stepFs=d=>{FS=Math.max(40,Math.min(220,FS+d));ui();dm()};FO.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f[2];$('fsel').appendChild(o)});$('fsel').onchange=e=>{fi=+e.target.value;ui();dm()};$('fsm').onclick=()=>stepFs(-5);$('fsp').onclick=()=>stepFs(5);
 /* बैकग्राउंड */
 const PAL=[['रेड','#d32f2f'],['मैरून','#800000'],['डार्क मैरून','#4a0000'],['ब्लैक','#000000'],['नेवी ब्लू','#0a1f44'],['रॉयल ब्लू','#274bdb'],['ग्रीन','#2e9a3e'],['डार्क ग्रीन','#0b3d1e'],['पर्पल','#6a1b9a'],['ब्राउन','#5d3a1a'],['गोल्डन','#d4a017'],['केसरिया','#ff9933'],['ऑरेंज','#f57c00'],['पीला','#fdd835'],['गुलाबी','#e91e63'],['मैजेंटा','#ad1457'],['इंडिगो','#283593'],['स्काई ब्लू','#29b6f6'],['टील','#00796b'],['ओलिव','#556b2f'],['कॉपर','#b87333'],['ग्रे','#616161'],['चारकोल','#212121'],['क्रीम','#fff4d6'],['सफ़ेद','#ffffff'],['लैवेंडर','#b39ddb'],['पीच','#ffccbc'],['मिंट','#b2dfdb']];
@@ -664,7 +665,7 @@ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{size=b.dataset.s
 function ui(){
 document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y===sty));
 document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c.dataset.s===size));
-auto.classList.toggle('on',!E.tc);tsw.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.hx===E.tc));{const t2=$('t2p');if(t2){if(/^#[0-9a-f]{6}$/i.test(E.t2||''))t2.value=E.t2;t2.classList.toggle('on',!!E.t2&&!T2.some(c=>c[1]===E.t2));t2w.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.hx===E.t2))}}{const tp=$('tcp');if(tp){if(/^#[0-9a-f]{6}$/i.test(E.tc||''))tp.value=E.tc;tp.classList.toggle('on',!!E.tc&&!TC.some(c=>c[1]===E.tc))}}
+auto.classList.toggle('on',!E.tc);{const a=$('t2a');if(a)a.classList.toggle('on',!!E.ad)}tsw.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.hx===E.tc));{const t2=$('t2p');if(t2){if(/^#[0-9a-f]{6}$/i.test(E.t2||''))t2.value=E.t2;t2.classList.toggle('on',!!E.t2&&!T2.some(c=>c[1]===E.t2));t2w.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.hx===E.t2))}}{const tp=$('tcp');if(tp){if(/^#[0-9a-f]{6}$/i.test(E.tc||''))tp.value=E.tc;tp.classList.toggle('on',!!E.tc&&!TC.some(c=>c[1]===E.tc))}}
 $('fsv').textContent=FS+'%';$('fsel').value=fi;{const hp=hasPhoto();if(!hp)adj=false;const ab=$('adjb');ab.style.display=hp?'inline-flex':'none';ab.classList.toggle('on',adj);ab.textContent=adj?'🖼️ फ़ोटो एडजस्ट चालू':'🖼️ फ़ोटो एडजस्ट'}$('scp').value=E.sc;
 document.querySelectorAll('#pal .sw').forEach(b=>b.classList.toggle('on',E.bm==='solid'&&b.dataset.hx===E.sc));
 [...$('bgg').children].forEach((c,i)=>c.classList.toggle('on',E.bm==='theme'&&!bg&&bgi===i));
@@ -863,8 +864,8 @@ addEventListener('offline',offShow);addEventListener('online',()=>off.hidden=tru
 const SK='suvichar_state_v1';
 function migrate(d){if(!d||typeof d!=='object')return null;const n=(v,a,b,f)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):f},s=(v,m,f)=>typeof v==='string'?v.slice(0,m):f,en=(v,a,f)=>a.includes(v)?v:f,im=v=>typeof v==='string'&&/^data:image\//.test(v)?v:'',e=d.E&&typeof d.E==='object'?d.E:{};
 return{v:3,q:s(d.q,800,null),au:s(d.au,80,AU),hd:s(d.hd,80,HD),theme:T[d.theme]?+d.theme:0,size:en(d.size,['sq','st'],'sq'),sty:en(d.sty,['gold','cine','bhakti','dev'],'gold'),bgi:BG[d.bgi]?+d.bgi:0,fs:n(d.fs,40,220,100),fi:FO[d.fi]?+d.fi:fi,lshape:en(d.lshape,['round','square','png'],'round'),bg:im(d.bg),bz:n(d.bz,1,4,1),bx:n(d.bx,-1,1,0),by:n(d.by,-1,1,0),logo:im(d.logo),bw:(+d.bw>=-2&&+d.bw<WP.length)?+d.bw:BWD,gf:FR[d.gf]?+d.gf:0,ci:CV[d.ci]?+d.ci:0,dc:(+d.dc===-1||DCOL[d.dc])?+d.dc:0,dp:(+d.dp===-2||(WP[d.dp]&&WP[d.dp][1]))?+d.dp:3,
-E:{tc:normHex(e.tc)||'',t2:normHex(e.t2)||'',sc:normHex(e.bm==='grad'?e.g2:e.sc)||DE.sc,bm:e.bm==='theme'?'theme':'solid',bc:normHex(e.bc)||'',ox:n(e.ox,-.4,.4,0),oy:n(e.oy,-.5,.5,0),tg:s(e.tg,80,DE.tg),so:+!!(e.so??1),et:s(e.et,12,''),eb:s(e.eb,12,'')}}}
-function persist(){if(!ready)return;const d={v:3,q:$('q').value,au:AU,hd:HD,theme,size,sty,bgi,fs:FS,fi,lshape,bw:BW,gf:GF,ci:CI,dc:DC,dp:DP,E:{tc:E.tc,t2:E.t2,sc:E.sc,bm:E.bm,bc:E.bc,ox:E.ox,oy:E.oy,tg:E.tg,so:E.so,et:E.et,eb:E.eb},bg:bg?bgSrc:'',bz:BZ,bx:BX,by:BY,logo:logo?logoSrc:''};
+E:{tc:normHex(e.tc)||'',t2:normHex(e.t2)||'',sc:normHex(e.bm==='grad'?e.g2:e.sc)||DE.sc,bm:e.bm==='theme'?'theme':'solid',bc:normHex(e.bc)||'',ox:n(e.ox,-.4,.4,0),oy:n(e.oy,-.5,.5,0),tg:s(e.tg,80,DE.tg),so:+!!(e.so??1),et:s(e.et,12,''),eb:s(e.eb,12,''),ad:+!!e.ad}}}
+function persist(){if(!ready)return;const d={v:3,q:$('q').value,au:AU,hd:HD,theme,size,sty,bgi,fs:FS,fi,lshape,bw:BW,gf:GF,ci:CI,dc:DC,dp:DP,E:{tc:E.tc,t2:E.t2,sc:E.sc,bm:E.bm,bc:E.bc,ox:E.ox,oy:E.oy,tg:E.tg,so:E.so,et:E.et,eb:E.eb,ad:E.ad},bg:bg?bgSrc:'',bz:BZ,bx:BX,by:BY,logo:logo?logoSrc:''};
 try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){try{d.bg='';d.logo='';localStorage.setItem(SK,JSON.stringify(d))}catch(_){}}}
 (async function loadState(){let d=null;try{d=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
 d=migrate(d);if(!d){ready=true;ui();return}
