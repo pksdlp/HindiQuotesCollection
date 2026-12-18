@@ -44,6 +44,7 @@ body.pv #pnl,body.pv #tabs{display:none}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));background:rgba(31,41,55,.92);color:#fff;padding:8px 14px;border-radius:20px;z-index:50;display:none;font-size:14px;max-width:90%;text-align:center}
 :focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
 @media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto minmax(0,1fr) auto}#top,#off{grid-column:1/-1}#stage{grid-column:1;grid-row:3/6}#tabs{grid-column:2;grid-row:3;border-top:0}#pnl{grid-column:2;grid-row:4;height:auto;border-radius:0}#ab{grid-column:2;grid-row:5}body.pv #pnl,body.pv #tabs{display:flex}}
+#fsel{flex:none;min-height:44px;max-width:190px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:0 10px;font:600 15px Hind,sans-serif}
 #top .chip{min-height:36px;min-width:0;padding:0 11px;font-size:13px;margin-right:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -119,7 +120,7 @@ input[type=color]{background:#fffdf6;border-color:var(--line)}
 इस दिल का तुमसे,
 धड़कना भूल सकता है
 पर तुम्हारा नाम नहीं ।</textarea>
-<div class="row"><span class="lb">साइज़</span><button class="chip" id="fsm" aria-label="टेक्स्ट छोटा करें">−</button><b class="fsv" id="fsv">100%</b><button class="chip" id="fsp" aria-label="टेक्स्ट बड़ा करें">+</button></div>
+<div class="row"><span class="lb">साइज़</span><button class="chip" id="fsm" aria-label="टेक्स्ट छोटा करें">−</button><b class="fsv" id="fsv">100%</b><button class="chip" id="fsp" aria-label="टेक्स्ट बड़ा करें">+</button><span class="lb">फ़ॉन्ट</span><select id="fsel" aria-label="फ़ॉन्ट चुनें"></select></div>
 <div class="row" id="tsw" aria-label="टेक्स्ट का रंग"><span class="lb">रंग</span></div>
 </div>
 <div class="pn" id="p2">
@@ -509,7 +510,7 @@ $('q').addEventListener('input',dm);
 const TC=[['क्रीम','#fff6dc'],['सफ़ेद','#ffffff'],['सुनहरा','#ffd54f'],['केसरिया','#ffb300'],['काला','#111111'],['लाल','#ff5252']];
 const tsw=$('tsw'),auto=document.createElement('button');auto.className='chip';auto.textContent='🪄 ऑटो';auto.onclick=()=>{E.tc='';ui();dm()};tsw.appendChild(auto);
 TC.forEach(([n,c])=>{const b=document.createElement('button');b.className='chip sw';b.title=n;b.setAttribute('aria-label','टेक्स्ट का रंग '+n);b.dataset.hx=c;b.style.background=c;b.onclick=()=>{E.tc=c;ui();dm()};tsw.appendChild(b)});
-const stepFs=d=>{FS=Math.max(60,Math.min(160,FS+d));ui();dm()};$('fsm').onclick=()=>stepFs(-5);$('fsp').onclick=()=>stepFs(5);
+const stepFs=d=>{FS=Math.max(60,Math.min(160,FS+d));ui();dm()};FO.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f[2];$('fsel').appendChild(o)});$('fsel').onchange=e=>{fi=+e.target.value;ui();dm()};$('fsm').onclick=()=>stepFs(-5);$('fsp').onclick=()=>stepFs(5);
 /* बैकग्राउंड */
 const PAL=[['रेड','#d32f2f'],['मैरून','#800000'],['डार्क मैरून','#4a0000'],['ब्लैक','#000000'],['नेवी ब्लू','#0a1f44'],['रॉयल ब्लू','#274bdb'],['ग्रीन','#2e9a3e'],['डार्क ग्रीन','#0b3d1e'],['पर्पल','#6a1b9a'],['ब्राउन','#5d3a1a'],['गोल्डन','#d4a017'],['केसरिया','#ff9933'],['ऑरेंज','#f57c00'],['पीला','#fdd835'],['गुलाबी','#e91e63'],['मैजेंटा','#ad1457'],['इंडिगो','#283593'],['स्काई ब्लू','#29b6f6'],['टील','#00796b'],['ओलिव','#556b2f'],['कॉपर','#b87333'],['ग्रे','#616161'],['चारकोल','#212121'],['क्रीम','#fff4d6'],['सफ़ेद','#ffffff'],['लैवेंडर','#b39ddb'],['पीच','#ffccbc'],['मिंट','#b2dfdb']];
 function setSolid(c){c=normHex(c);if(!c)return;E.sc=c;E.bm='solid';if(BW!==-2)BW=-1;if(sty==='dev')DC=-1;ui();dm()}
@@ -525,7 +526,7 @@ function ui(){
 document.querySelectorAll('[data-y]').forEach(c=>c.classList.toggle('on',c.dataset.y===sty));
 document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c.dataset.s===size));
 auto.classList.toggle('on',!E.tc);tsw.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.hx===E.tc));
-$('fsv').textContent=FS+'%';$('scp').value=E.sc;
+$('fsv').textContent=FS+'%';$('fsel').value=fi;$('scp').value=E.sc;
 document.querySelectorAll('#pal .sw').forEach(b=>b.classList.toggle('on',E.bm==='solid'&&b.dataset.hx===E.sc));
 [...$('bgg').children].forEach((c,i)=>c.classList.toggle('on',E.bm==='theme'&&!bg&&bgi===i));
 $('sg').style.display=sty==='gold'?'':'none';$('sb').style.display=sty==='bhakti'?'':'none';$('sc').style.display=sty==='cine'?'':'none';$('sd').style.display=sty==='dev'?'':'none';$('uwd2').style.display=(DP===-2&&UW.indexOf(bgSrc)>=0)?'':'none';
