@@ -181,7 +181,7 @@ const $=id=>document.getElementById(id);
 /* ---- भाषा (हिंदी / English), डार्क थीम, ऐप शेयर ---- */
 const LNG=(()=>{try{return localStorage.getItem('sv_lang')==='en'?'en':'hi'}catch(e){return 'hi'}})();
 const TGH='सच्चे विचार, बेहतर जीवन!',TGE='True thoughts, better life!';
-const EN={
+const EN={'मेरी फ़ोटो':'My photos','फ़ोटो की कॉपी ऐप में सेव नहीं हो सकी।':'Could not save a copy in the app.','इस फ़ोन पर फ़ोटो सेव नहीं हो सकतीं।':'Photos cannot be saved on this phone.','अभी कोई फ़ोटो नहीं है। शेयर करने पर कॉपी यहाँ दिखेगी।':'No photos yet. A copy appears here when you share.','📤 शेयर करें':'📤 Share','💾 फ़ोन में सेव करें':'💾 Save to phone','🗑️ डिलीट करें':'🗑️ Delete','यह फ़ोटो ऐप से डिलीट करें?':'Delete this photo from the app?','डिलीट नहीं हो सका।':'Could not delete.',
 'Solid रंग':'Solid colour','अपनी पसंद का रंग':'Pick your own colour','और विकल्प':'More options','कार्ड का रंग (13)':'Card colour (13)','गोल्ड फ़्रेम चुनें (24)':'Choose gold frame (24)',
 'टेक्स्ट':'Text','टेक्स्ट का रंग':'Text colour','टेक्स्ट छोटा करें':'Make text smaller','टेक्स्ट बड़ा करें':'Make text bigger','डिज़ाइन':'Design','थीम':'Theme','दूसरा रंग':'Second colour',
 'देवता की तस्वीर (25 तैयार फ़ोटो + अपनी फ़ोटो)':'Deity picture (25 ready photos + your own)','देवी-देवता वॉलपेपर (अपनी फ़ोटो जोड़ें: ऊपर फ़ोटो, नीचे टेक्स्ट की खाली जगह)':'Deity wallpapers (add your own photo: photo on top, empty space for text below)',
@@ -694,12 +694,27 @@ async function share(b,n){const f=new File([b],n,{type:b.type||'image/png'});try
 const fresh=async()=>{clearTimeout(tm);await makePhoto();return photo};
 $('apv').onclick=()=>{if(cur!=='edit'){stk.length=0;show('edit')}const on=document.body.classList.toggle('pv');$('apv').lastChild.textContent=on?'एडिट':'प्रीव्यू';$('apv').firstChild.textContent=on?'✏️':'👁';setTimeout(fit,80)};
 $('asv').onclick=async()=>{const p=await fresh();p?save(p,'suvichar.png'):toast('फ़ोटो अभी बन रही है, एक पल रुकें।')};
-$('ash').onclick=async()=>{const p=await fresh();p?share(p,'suvichar.png'):toast('फ़ोटो अभी बन रही है, एक पल रुकें।')};
+$('ash').onclick=async()=>{const p=await fresh();p?(keepCopy(p),share(p,'suvichar.png')):toast('फ़ोटो अभी बन रही है, एक पल रुकें।')};
 
+/* ---- मेरी फ़ोटो: शेयर की गई फ़ोटो की कॉपी (IndexedDB) ---- */
+const gdb=()=>new Promise((res,rej)=>{const r=indexedDB.open('sv_gallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function gtx(mode,fn){const db=await gdb();try{return await new Promise((res,rej)=>{const t=db.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error)})}finally{db.close()}}
+async function keepCopy(b){try{const all=await gtx('readonly',o=>o.getAll());const n=new Uint8Array(await b.arrayBuffer());
+for(const r of all){if(r.b.size!==b.size)continue;const m=new Uint8Array(await r.b.arrayBuffer());if(m.every((v,i)=>v===n[i]))return}
+await gtx('readwrite',o=>o.add({b,t:Date.now()}));if(cur==='gal')show('gal')}catch(e){toast('फ़ोटो की कॉपी ऐप में सेव नहीं हो सकी।')}}
+let gurls=[];
+async function pGal(g){gurls.forEach(u=>URL.revokeObjectURL(u));gurls=[];const box=el('div');g.appendChild(box);let all;
+try{all=await gtx('readonly',o=>o.getAll())}catch(e){box.appendChild(el('p','pg-h','इस फ़ोन पर फ़ोटो सेव नहीं हो सकतीं।'));return}
+if(!all.length){box.appendChild(el('p','pg-h','अभी कोई फ़ोटो नहीं है। शेयर करने पर कॉपी यहाँ दिखेगी।'));return}
+all.reverse().forEach(r=>{const u=URL.createObjectURL(r.b);gurls.push(u);const c=el('div','card'),im=el('img');im.src=u;im.alt='';im.style.cssText='display:block;max-width:100%;max-height:50vh;margin:0 auto 10px;border-radius:12px';c.appendChild(im);
+const w=el('div','wrap'),btn=(t,f)=>{const x=el('button','gbtn',t);x.onclick=f;w.appendChild(x)};
+btn('📤 शेयर करें',()=>share(r.b,'suvichar.png'));btn('💾 फ़ोन में सेव करें',()=>save(r.b,'suvichar.png'));
+btn('🗑️ डिलीट करें',async()=>{if(!confirm(trs('यह फ़ोटो ऐप से डिलीट करें?')))return;try{await gtx('readwrite',o=>o.delete(r.id));show('gal')}catch(e){toast('डिलीट नहीं हो सका।')}});
+c.appendChild(w);box.appendChild(c)})}
 /* ---- पेज, ⋮ मेन्यू और वापस ---- */
 const el=(t,c,x,...k)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;k.forEach(n=>e.appendChild(n));return e};
 let cur='edit',stk=[];
-const PGS={home:['होम',pHome],lib:['सुविचार लाइब्रेरी',pLib],font:['फ़ॉन्ट',pFont],emo:['इमोजी',pEmo],brand:['ब्रांड: नाम और लोगो',pBrand],about:['ऐप के बारे में',pAbout]};
+const PGS={home:['होम',pHome],lib:['सुविचार लाइब्रेरी',pLib],font:['फ़ॉन्ट',pFont],emo:['इमोजी',pEmo],brand:['ब्रांड: नाम और लोगो',pBrand],about:['ऐप के बारे में',pAbout],gal:['मेरी फ़ोटो',pGal]};
 function show(p){cur=p;document.body.classList.toggle('pgm',p!=='edit');$('mn').hidden=true;$('tmn').setAttribute('aria-expanded','false');
 if(p!=='edit'){const g=$('pg');g.textContent='';PGS[p][1](g);g.scrollTop=0}$('ttl').textContent=p==='edit'?'सुविचार लैब':p==='lib'?libTtl():PGS[p][0];if(p==='edit')setTimeout(fit,60)}
 function go(p){if(p===cur)return;stk.push(cur);show(p)}
@@ -718,7 +733,7 @@ $('und').onclick=undo;$('rdo').onclick=redo;
 function resetAll(){if(!confirm('पक्का? एडिटर की सारी सेटिंग मिट जाएगी।'))return;ready=false;try{localStorage.removeItem(SK)}catch(e){}location.reload()}
 const mn=$('mn');
 function buildMenu(){mn.textContent='';const dk=document.documentElement.classList.contains('dk');
-const MI=[['🏠','होम',home],null,['📖','सुविचार लाइब्रेरी',()=>go('lib')],['🔤','फ़ॉन्ट',()=>go('font')],['😊','इमोजी',()=>go('emo')],['🏷️','ब्रांड: नाम / लोगो',()=>go('brand')],['⟲','रीसेट',resetAll],null,dk?['☀️','लाइट थीम',toggleDark]:['🌙','डार्क थीम',toggleDark],['🌐',LNG==='en'?'हिंदी':'English',()=>setLang(LNG==='en'?'hi':'en')],null,['📤','ऐप शेयर करें',shareApp],['ℹ️','ऐप के बारे में',()=>go('about')]];
+const MI=[['🏠','होम',home],null,['🖼️','मेरी फ़ोटो',()=>go('gal')],['📖','सुविचार लाइब्रेरी',()=>go('lib')],['🔤','फ़ॉन्ट',()=>go('font')],['😊','इमोजी',()=>go('emo')],['🏷️','ब्रांड: नाम / लोगो',()=>go('brand')],['⟲','रीसेट',resetAll],null,dk?['☀️','लाइट थीम',toggleDark]:['🌙','डार्क थीम',toggleDark],['🌐',LNG==='en'?'हिंदी':'English',()=>setLang(LNG==='en'?'hi':'en')],null,['📤','ऐप शेयर करें',shareApp],['ℹ️','ऐप के बारे में',()=>go('about')]];
 MI.forEach(m=>{if(!m){mn.appendChild(document.createElement('hr'));return}const b=el('button','',m[0]+'  '+trs(m[1]));b.setAttribute('role','menuitem');b.onclick=()=>{mn.hidden=true;$('tmn').setAttribute('aria-expanded','false');m[2]()};mn.appendChild(b)})}
 $('tmn').onclick=e=>{e.stopPropagation();if(mn.hidden)buildMenu();mn.hidden=!mn.hidden;$('tmn').setAttribute('aria-expanded',String(!mn.hidden))};
 document.addEventListener('click',e=>{if(!mn.hidden&&!mn.contains(e.target)){mn.hidden=true;$('tmn').setAttribute('aria-expanded','false')}});
@@ -824,7 +839,7 @@ const rm=el('button','chip','✖ लोगो हटाएँ');rm.onclick=()=>{
 const so=el('button','chip'+(E.so?' on':''),'सोशल आइकॉन दिखाएँ');so.style.marginTop='10px';so.onclick=()=>{E.so=E.so?0:1;so.classList.toggle('on',!!E.so);dm()};g.appendChild(so);g.appendChild(el('p','pg-h','सोशल आइकॉन सभी स्टाइल (गोल्ड, फ़ोटो, भक्ति, देव कार्ड) में नीचे दिखते हैं। नाम और टैगलाइन गोल्ड फ़्रेम में दिखते हैं।'))}
 /* होम */
 function pHome(g){const q=todayQ();const c=el('div','card',null,el('div','pg-h','🌅 आज का सुविचार'),el('div','qt',q));const r=el('div','wrap'),a=el('button','gbtn','🖼️ फ़ोटो बनाएँ');a.onclick=()=>useQ(q);r.appendChild(a);c.appendChild(r);g.appendChild(c);
-const t=el('div','tiles');[['✍️','एडिटर खोलें',toEdit],['📖','सुविचार लाइब्रेरी',()=>go('lib')],['🔤','फ़ॉन्ट',()=>go('font')],['😊','इमोजी',()=>go('emo')],['🏷️','ब्रांड: नाम / लोगो',()=>go('brand')]].forEach(([i,n,f])=>{const b=el('button','',null,el('b','',i));b.appendChild(document.createTextNode(n));b.onclick=f;t.appendChild(b)});g.appendChild(t)}
+const t=el('div','tiles');[['✍️','एडिटर खोलें',toEdit],['🖼️','मेरी फ़ोटो',()=>go('gal')],['📖','सुविचार लाइब्रेरी',()=>go('lib')],['🔤','फ़ॉन्ट',()=>go('font')],['😊','इमोजी',()=>go('emo')],['🏷️','ब्रांड: नाम / लोगो',()=>go('brand')]].forEach(([i,n,f])=>{const b=el('button','',null,el('b','',i));b.appendChild(document.createTextNode(n));b.onclick=f;t.appendChild(b)});g.appendChild(t)}
 
 
 /* ---- चुनने वाली पट्टियाँ (फ़्रेम, वॉलपेपर, कार्ड स्टाइल) ---- */
