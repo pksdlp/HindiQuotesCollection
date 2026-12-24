@@ -142,7 +142,7 @@ html.dk .inp:focus,html.dk #q:focus{border-color:#f0c050;box-shadow:0 0 0 3px rg
 </style>
 </head>
 <body>
-<div id="top"><button class="ib" id="tbk" aria-label="वापस">←</button><b class="ttl" id="ttl">सुविचार लैब</b><button class="chip" data-s="sq" aria-label="साइज़ 1:1">1:1</button><button class="chip" data-s="st" aria-label="साइज़ 9:16">9:16</button><button class="ib" id="tmn" aria-label="और विकल्प" aria-haspopup="true" aria-expanded="false">⋮</button></div>
+<div id="top"><button class="ib" id="tbk" aria-label="वापस">←</button><b class="ttl" id="ttl">सुविचार लैब</b><button class="chip" data-s="sq" aria-label="साइज़ 1:1">1:1</button><button class="chip" data-s="p34" aria-label="साइज़ 3:4">3:4</button><button class="chip" data-s="st" aria-label="साइज़ 9:16">9:16</button><button class="ib" id="tmn" aria-label="और विकल्प" aria-haspopup="true" aria-expanded="false">⋮</button></div>
 <div id="mn" role="menu" hidden></div>
 <div id="off" role="status" hidden>⚠️ इंटरनेट बंद है। एडिटर चल रहा है।</div>
 <div id="stage"><div id="urb"><button class="chip dis" id="und" aria-label="पीछे (Undo)">↶</button><button class="chip dis" id="rdo" aria-label="आगे (Redo)">↷</button></div><button class="chip" id="adjb" style="display:none" aria-label="फ़ोटो या टेक्स्ट खिसकाने का मोड"></button><div id="cw"><canvas id="cv" width="1080" height="1080"></canvas></div></div>
@@ -166,7 +166,7 @@ html.dk .inp:focus,html.dk #q:focus{border-color:#f0c050;box-shadow:0 0 0 3px rg
 </div>
 <div class="pn" id="p0">
 <div class="lb">स्टाइल</div><div class="row"><button class="chip on" data-y="gold">✨ गोल्ड फ़्रेम</button><button class="chip" data-y="cine">📷 फ़ोटो कार्ड</button><button class="chip" data-y="bhakti">🕉️ भक्ति कार्ड</button><button class="chip" data-y="dev">🙏 देव कार्ड</button></div>
-<div class="lb">साइज़</div><div class="row"><button class="chip on" data-s="sq">वर्गाकार 1:1</button><button class="chip" data-s="st">स्टेटस 9:16</button></div>
+<div class="lb">साइज़</div><div class="row"><button class="chip on" data-s="sq">वर्गाकार 1:1</button><button class="chip" data-s="p34">पोस्ट 3:4</button><button class="chip" data-s="st">स्टेटस 9:16</button></div>
 <div class="sec" id="sg"><div class="lb">गोल्ड फ़्रेम चुनें (24)</div><div class="row th" id="gfr"></div></div>
 <div class="sec" id="sb"><div class="lb">देवी-देवता वॉलपेपर (अपनी फ़ोटो जोड़ें: ऊपर फ़ोटो, नीचे टेक्स्ट की खाली जगह)</div><div class="row th" id="bwr"></div><button class="chip" id="uwd" style="display:none;align-self:flex-start">🗑️ यह अपनी फ़ोटो हटाएँ</button><div class="lb">सादे बैकग्राउंड (टेक्स्ट के लिए)</div><div class="row th" id="bwp"></div><input type="file" id="bwf" accept="image/*" hidden></div>
 <div class="sec" id="sd"><div class="lb">कार्ड का रंग (13)</div><div class="row th" id="dcr"></div><div class="lb">देवता की तस्वीर (25 तैयार फ़ोटो + अपनी फ़ोटो)</div><div class="row th" id="dvr"></div><button class="chip" id="uwd2" style="display:none;align-self:flex-start">🗑️ यह अपनी फ़ोटो हटाएँ</button><input type="file" id="dpf" accept="image/*" hidden></div>
@@ -510,7 +510,7 @@ l.forEach((t,j)=>{const a=cl((p-i/(N+1)*.8)/.1);x.globalAlpha=a*E.ta;x.fillStyle
 x.globalAlpha=1;sdraw(x,w,h,fc)}
 
 let theme=0,size='sq',photo=null,bgSrc='',logoSrc='',ready=false,AU='Hindi Quotes Collection',HD='',FS=100;
-const dims=w=>size==='sq'?[w,w]:[w,Math.round(w*16/9)];
+const dims=w=>size==='sq'?[w,w]:size==='p34'?[w,Math.round(w*4/3)]:[w,Math.round(w*16/9)];
 const fonts=()=>Promise.all([document.fonts.load('40px "Tiro Devanagari Hindi"','सुविचार'),document.fonts.load('700 40px Hind','सुविचार')]).catch(()=>{});
 function wrap(x,text,maxW){const ws=text.trim().split(/\s+/).filter(Boolean),L=[];let c=[];for(const w of ws){if(c.length&&x.measureText([...c,w].join(' ')).width>maxW){L.push(c);c=[w]}else c.push(w)}if(c.length)L.push(c);return L}
 const cl=v=>Math.max(0,Math.min(1,v));
@@ -878,7 +878,7 @@ addEventListener('offline',offShow);addEventListener('online',()=>off.hidden=tru
 /* ---- पिछली सेटिंग याद रखना (पुराना डेटा नई बनावट में) ---- */
 const SK='suvichar_state_v1';
 function migrate(d){if(!d||typeof d!=='object')return null;const n=(v,a,b,f)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):f},s=(v,m,f)=>typeof v==='string'?v.slice(0,m):f,en=(v,a,f)=>a.includes(v)?v:f,im=v=>typeof v==='string'&&/^data:image\//.test(v)?v:'',e=d.E&&typeof d.E==='object'?d.E:{};
-return{v:3,q:s(d.q,800,null),au:s(d.au,80,AU),hd:s(d.hd,80,HD),theme:T[d.theme]?+d.theme:0,size:en(d.size,['sq','st'],'sq'),sty:en(d.sty,['gold','cine','bhakti','dev'],'gold'),bgi:BG[d.bgi]?+d.bgi:0,fs:n(d.fs,40,220,100),fi:FO[d.fi]?+d.fi:fi,lshape:en(d.lshape,['round','square','png'],'round'),bg:im(d.bg),bz:n(d.bz,1,4,1),bx:n(d.bx,-1,1,0),by:n(d.by,-1,1,0),logo:im(d.logo),bw:(+d.bw>=-2&&+d.bw<WP.length)?+d.bw:BWD,gf:FR[d.gf]?+d.gf:0,ci:CV[d.ci]?+d.ci:0,dc:(+d.dc===-1||DCOL[d.dc])?+d.dc:0,dp:(+d.dp===-2||(WP[d.dp]&&WP[d.dp][1]))?+d.dp:3,
+return{v:3,q:s(d.q,800,null),au:s(d.au,80,AU),hd:s(d.hd,80,HD),theme:T[d.theme]?+d.theme:0,size:en(d.size,['sq','p34','st'],'sq'),sty:en(d.sty,['gold','cine','bhakti','dev'],'gold'),bgi:BG[d.bgi]?+d.bgi:0,fs:n(d.fs,40,220,100),fi:FO[d.fi]?+d.fi:fi,lshape:en(d.lshape,['round','square','png'],'round'),bg:im(d.bg),bz:n(d.bz,1,4,1),bx:n(d.bx,-1,1,0),by:n(d.by,-1,1,0),logo:im(d.logo),bw:(+d.bw>=-2&&+d.bw<WP.length)?+d.bw:BWD,gf:FR[d.gf]?+d.gf:0,ci:CV[d.ci]?+d.ci:0,dc:(+d.dc===-1||DCOL[d.dc])?+d.dc:0,dp:(+d.dp===-2||(WP[d.dp]&&WP[d.dp][1]))?+d.dp:3,
 E:{tc:normHex(e.tc)||'',t2:normHex(e.t2)||'',sc:normHex(e.bm==='grad'?e.g2:e.sc)||DE.sc,bm:e.bm==='theme'?'theme':'solid',bc:normHex(e.bc)||'',ox:n(e.ox,-.4,.4,0),oy:n(e.oy,-.5,.5,0),tg:s(e.tg,80,DE.tg),so:+!!(e.so??1),et:s(e.et,12,''),eb:s(e.eb,12,''),ad:+!!e.ad}}}
 function persist(){if(!ready)return;const d={v:3,q:$('q').value,au:AU,hd:HD,theme,size,sty,bgi,fs:FS,fi,lshape,bw:BW,gf:GF,ci:CI,dc:DC,dp:DP,E:{tc:E.tc,t2:E.t2,sc:E.sc,bm:E.bm,bc:E.bc,ox:E.ox,oy:E.oy,tg:E.tg,so:E.so,et:E.et,eb:E.eb,ad:E.ad},bg:bg?bgSrc:'',bz:BZ,bx:BX,by:BY,logo:logo?logoSrc:''};
 try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){try{d.bg='';d.logo='';localStorage.setItem(SK,JSON.stringify(d))}catch(_){}}}
